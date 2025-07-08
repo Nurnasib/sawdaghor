@@ -87,19 +87,20 @@
                             data-autoplay="true">
                             @php $slider_images = json_decode(get_setting('home_slider_images'), true);  @endphp
                             @foreach ($slider_images as $key => $value)
-                                <div class="carousel-box"
-                                    style="border-radius: 100px; overflow: hidden; width: 100%; max-height: 315px;">
-                                    <a href="{{ json_decode(get_setting('home_slider_links'), true)[$key] }}">
-                                        <img class="d-block mw-100 img-fit shadow-sm"
-                                            style="border-radius: 6px; width: 100%; height: auto; object-fit: cover;"
-                                            src="{{ uploaded_asset($slider_images[$key]) }}"
-                                            alt="{{ env('APP_NAME') }} promo"
-                                            @if (count($featured_categories) == 0) height="457"
-            @else
-            height="315" @endif
-                                            onerror="this.onerror=null;this.src='{{ static_asset('assets/img/placeholder-rect.jpg') }}';">
-                                    </a>
-                                </div>
+                               <div class="carousel-box"
+     style="overflow: hidden; width: 100%; max-height: 315px;">
+    <a href="{{ json_decode(get_setting('home_slider_links'), true)[$key] }}">
+        <img class="d-block mw-100 img-fit shadow-sm"
+             style="width: 100%; height: auto; object-fit: cover;"
+             src="{{ uploaded_asset($slider_images[$key]) }}"
+             alt="{{ env('APP_NAME') }} promo"
+             @if (count($featured_categories) == 0) height="457"
+             @else
+             height="315" @endif
+             onerror="this.onerror=null;this.src='{{ static_asset('assets/img/placeholder-rect.jpg') }}';">
+    </a>
+</div>
+
                             @endforeach
                         </div>
                     @endif
@@ -1111,51 +1112,6 @@
             });
         });
     </script>
-
-
-    {{-- <script>
- document.addEventListener("DOMContentLoaded", function () {
-    const slider = document.querySelector('.category-slider');
-    const sliderContainer = document.querySelector('.category-slider-container');
-    const slideLeft = document.getElementById('slide-left');
-    const slideRight = document.getElementById('slide-right');
-
-    let isDragging = false;
-    let startX, scrollLeft;
-
-    // Add event listeners for dragging
-    slider.addEventListener('mousedown', (e) => {
-        isDragging = true;
-        startX = e.pageX - slider.offsetLeft;
-        scrollLeft = slider.scrollLeft;
-    });
-
-    slider.addEventListener('mouseleave', () => {
-        isDragging = false;
-    });
-
-    slider.addEventListener('mouseup', () => {
-        isDragging = false;
-    });
-
-    slider.addEventListener('mousemove', (e) => {
-        if (!isDragging) return;
-        e.preventDefault();
-        const x = e.pageX - slider.offsetLeft;
-        const walk = (x - startX) * 3; // Adjust the speed of the drag
-        slider.scrollLeft = scrollLeft - walk;
-    });
-
-    // Add event listeners for buttons
-    slideLeft.addEventListener('click', () => {
-        slider.scrollLeft -= 300; // Adjust the amount to scroll
-    });
-
-    slideRight.addEventListener('click', () => {
-        slider.scrollLeft += 300; // Adjust the amount to scroll
-    });
-});
-</script> --}}
 @endsection
 
 @push('style')
