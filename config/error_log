@@ -1,0 +1,228 @@
+[19-Jun-2023 06:39:10 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[19-Jun-2023 06:39:23 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[20-Jun-2023 04:52:48 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[20-Jun-2023 04:53:13 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[30-Jun-2023 05:43:03 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[30-Jun-2023 05:43:35 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[09-Jul-2023 11:50:49 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[28-Jul-2023 01:30:37 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[28-Jul-2023 01:30:54 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[01-Sep-2023 18:40:45 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[01-Sep-2023 19:39:44 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[01-Sep-2023 19:39:45 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[02-Sep-2023 16:27:26 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[02-Sep-2023 16:27:37 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[03-Sep-2023 00:16:52 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[03-Sep-2023 00:17:06 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[04-Sep-2023 06:30:37 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[24-Sep-2023 10:42:00 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[27-Sep-2023 04:40:37 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[28-Sep-2023 09:23:38 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[06-Oct-2023 05:55:15 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[07-Oct-2023 23:41:56 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[16-Oct-2023 14:36:27 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[16-Oct-2023 16:02:16 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[29-Oct-2023 06:59:34 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[03-Nov-2023 14:10:03 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[07-Nov-2023 21:51:59 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[11-Nov-2023 16:50:36 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[13-Dec-2023 07:04:47 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[14-Dec-2023 22:19:42 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[30-Dec-2023 17:50:34 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[06-Jan-2024 00:46:22 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[10-Jan-2024 06:10:16 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[30-Jan-2024 18:56:53 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[01-Feb-2024 13:15:51 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[02-Mar-2024 20:16:16 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[02-Mar-2024 21:09:07 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[02-Mar-2024 23:27:01 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[07-Mar-2024 10:47:34 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[11-Mar-2024 23:41:07 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[13-Mar-2024 11:15:13 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[15-Mar-2024 00:58:09 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[15-Mar-2024 08:28:02 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[23-Mar-2024 13:25:00 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[27-Apr-2024 12:17:38 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[27-Apr-2024 19:54:57 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[29-Apr-2024 12:01:18 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[04-Jun-2024 11:59:02 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[22-Jun-2024 18:50:52 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/database.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/database.php on line 16
+[22-Jun-2024 18:50:59 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/database.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/database.php on line 16
+[02-Aug-2024 12:39:36 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/database.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/database.php on line 16
+[08-Aug-2024 23:15:55 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[15-Aug-2024 06:12:51 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[20-Aug-2024 14:12:21 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/database.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/database.php on line 16
+[25-Aug-2024 07:27:30 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/cache.php:20
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/cache.php on line 20
+[12-Sep-2024 08:24:33 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/database.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/database.php on line 16
+[17-Oct-2024 00:41:56 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bazardei/public_html/config/database.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/bazardei/public_html/config/database.php on line 16

@@ -1,0 +1,12 @@
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0">
+    <channel>
+        <title>Bazardei - Appcast</title>
+        <item>
+            <title>Version 5.0.1</title>
+            <description>Add google map</description>
+            <!--<pubDate>Sun, 30 Dec 2018 12:00:00 +0000</pubDate>-->
+             <sparkle:version>5.0.1</sparkle:version>
+            <enclosure url="https://play.google.com/store/search?q=bazardei&c=apps" />
+        </item>
+    </channel>
+</rss>
