@@ -162,6 +162,23 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'admin']], function(
         Route::post('/sellers/approved', 'updateApproved')->name('sellers.approved');
     });
 
+    //seller category
+    Route::controller(AdminController::class)->group(function () {
+        Route::get('sellercategories','sellerCatIndex')->name('seller.cat.index');
+        Route::post('sellercategories/store','sellerCatStore')->name('seller.cat.store');
+        Route::post('/sellercategories/toggle-status', 'toggleStatus')->name('sellercategories.toggleStatus');
+        Route::get('sellercategories/edit/{id}','sellerCatEdit')->name('seller.cat.edit');
+        Route::post('sellercategories/update/{id}', 'sellerCatUpdate')->name('seller.cat.update');
+        Route::delete('sellercategories/delete/{id}',  'sellerCatDelete')->name('seller.cat.delete');
+    });
+    
+   
+
+
+
+
+
+
     // Seller Payment
     Route::controller(PaymentController::class)->group(function () {
         Route::get('/seller/payments', 'payment_histories')->name('sellers.payment_histories');

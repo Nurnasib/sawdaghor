@@ -71,7 +71,7 @@ class RegisterController extends Controller
             'name' => 'required|string|max:255',
             'password' => 'required|string|min:6|confirmed',
             'phone' => 'required',
-            'branch_id' => 'required',
+            'branch_id' => 'required'
         ]);
     }
 

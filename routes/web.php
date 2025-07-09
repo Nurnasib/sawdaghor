@@ -123,17 +123,23 @@ Route::controller(VerificationController::class)->group(function () {
     Route::get('/verification-confirmation/{code}', 'verification_confirmation')->name('email.verification.confirmation');
 });
 
+
+
 Route::controller(HomeController::class)->group(function () {
     Route::get('/email_change/callback', 'email_change_callback')->name('email_change.callback');
     Route::post('/password/reset/email/submit', 'reset_password_with_code')->name('password.update');
     Route::get('/users/login', 'login')->name('user.login');
-    Route::get('/users/registration', 'registration')->name('user.registration');
+    Route::get('/users/registration',  'registration')->name('user.registration');
     Route::post('/users/login/cart', 'cart_login')->name('cart.login.submit');
     // Route::get('/new-page', 'new_page')->name('new_page');
 
 
     //Home Page
     Route::get('/', 'index')->name('home');
+
+    //redirect seller category select page
+    Route::get('/verification/seller/category', 'sellerCatPageIndex')->name('frontSellerCatPage');
+
 
     Route::post('/home/section/featured', 'load_featured_section')->name('home.section.featured');
     Route::post('/home/section/best_selling', 'load_best_selling_section')->name('home.section.best_selling');
@@ -185,7 +191,14 @@ Route::controller(HomeController::class)->group(function () {
     Route::post('/get-bazar', 'get_bazar')->name('get-bazar');
     Route::post('/get-shops', 'getShops')->name('get-shop');
     Route::get('/get-shop/{id}', 'getShopInfo');
+
+    //get branch 
+    Route::post('/get-branch', 'get_branch')->name('get-branch');
+    
 });
+
+Route::get('/get-branches', [HomeController::class, 'getBranch'])->name('get.branch');
+
 
 // Language Switch
 Route::post('/language', [LanguageController::class, 'changeLanguage'])->name('language.change');

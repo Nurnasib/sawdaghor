@@ -61,7 +61,7 @@ class BranchController extends Controller
             $user->state_id = $request->state_id;
             $user->city_id= $request->city_id;
             $user->zone_id= $request->zone_id;
-            $user->bazar_id= $request->bazar_id;
+            // $user->bazar_id= $request->bazar_id;
             $user->address = $request->address;
             $user->user_type = "Merchant";
             $user->password = Hash::make($request->password);

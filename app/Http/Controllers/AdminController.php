@@ -9,6 +9,7 @@ use App\Models\AffiliatePayment;
 use App\Models\Payment;
 use App\Models\BranchCollection;
 use App\Models\Order;
+use App\Models\SellerCategory;
 use App\Utility\NotificationUtility;
 
 use Artisan;
@@ -201,4 +202,55 @@ class AdminController extends Controller
         flash(translate('Cache cleared successfully'))->success();
         return back();
     }
+
+
+   //seller category methods inside admin
+    public function sellerCatIndex()
+    {
+        $categories = SellerCategory::all();
+        return view('backend.seller_category.index', compact('categories'));
+    }
+
+    public function sellerCatStore(Request $request)
+    {
+        $request->validate(['name' => 'required|string|max:255']);
+        SellerCategory::create(['name' => $request->name, 'status' => 0]);
+        return response()->json(['success' => true]);
+    }
+
+    public function sellerCatEdit($id)
+    {
+        $category = SellerCategory::findOrFail($id);
+        return response()->json($category);
+    }
+
+    public function sellerCatUpdate(Request $request, $id)
+    {
+        $request->validate(['name' => 'required|string|max:255']);
+        SellerCategory::where('id', $id)->update(['name' => $request->name]);
+        return response()->json(['success' => true]);
+    }
+
+    public function sellerCatDelete($id)
+    {
+        SellerCategory::findOrFail($id)->delete();
+        return response()->json(['success' => true]);
+    }
+
+
+    //seller category status active/inactive
+    public function toggleStatus(Request $request)
+    {
+        $category = SellerCategory::findOrFail($request->id);
+        $category->status = $category->status == 1 ? 0 : 1;
+        $category->save();
+
+        return response()->json([
+            'success' => true,
+            'status' => $category->status
+        ]);
+    }
+
+
+
 }

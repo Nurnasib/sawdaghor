@@ -23,4 +23,22 @@ class Branch extends Model
     {
     	return $this->hasOne(PickupPoint::class);
     }
+
+    public function zone()
+    {
+    return $this->belongsTo(Zone::class,'zone_id');
+    }
+
+    // Branch belongs to city/upazila
+    public function city()
+    {
+        return $this->belongsTo(City::class, 'city_id', 'id');
+    }
+
+    public function upazila()
+    {
+        return $this->belongsTo(City::class, 'upozilla_id');
+    }
+
+    
 }

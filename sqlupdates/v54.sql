@@ -1,3 +1,5 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:d150fd08471936892ae824cc193928b0d50415b361de2196a8404acafc86e391
-size 203
+ALTER TABLE `products` ADD `external_link` VARCHAR(500) NULL DEFAULT NULL AFTER `file_path`;
+
+UPDATE `business_settings` SET `value` = '5.4' WHERE `business_settings`.`type` = 'current_version';
+
+COMMIT;

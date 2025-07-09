@@ -19,7 +19,22 @@ class Zone extends Model
     {
         return $this->belongsTo(City::class, 'upozilla_id');
     }
-    protected $fillable = ['id', 'name', 'upozilla_id', 'status', 'created_at', 'updated_at'];
+
+    // Zone has many branches
+    public function branches()
+    {
+        return $this->hasMany(Branch::class, 'zone_id', 'id');
+    }
+
+
+    public function upazila()
+    {
+        return $this->belongsTo(City::class, 'upozilla_id');
+    }
+
+
+
+    protected $fillable = ['id', 'name', 'upozilla_id', 'status','zone_id', 'created_at', 'updated_at'];
     public $timestamps = true;
     public $incrementing = false;
 }

@@ -1,3 +1,110 @@
+<style>
+    /* Button and fade-in animation settings */
+    .btn-sm {
+        padding: 0.416rem 1rem;
+        font-size: 0.8125rem;
+        width: 180px;
+    }
+
+    /* Hide dropdown initially */
+    .dropdown-menu {
+        display: none;
+        opacity: 0;
+    }
+
+    /* Fade-in animation */
+    .fade-in {
+        animation: fadeIn 1s ease-in forwards;
+    }
+
+    /* Keyframes for fade-in effect */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @media (max-width:767px) {
+        .phone1 {
+            display: block !important;
+        }
+    }
+
+    .phone1 {
+        display: none;
+    }
+</style>
+
+
+{{-- style on location --}}
+<style>
+    #locationSearchForm .form-select {
+        border-radius: 0.375rem;
+        transition: all 0.2s ease;
+    }
+
+    #locationSearchForm .form-select:not(:last-child) {
+        border-right: 0;
+    }
+
+    #locationSearchForm .input-group {
+        border-radius: 0.375rem;
+        overflow: hidden;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    #locationSearchForm .btn-primary {
+        border-radius: 0 0.375rem 0.375rem 0;
+        padding: 0.5rem 1.5rem;
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+        #locationSearchForm .form-select {
+            margin-bottom: 0.75rem;
+        }
+
+        #locationSearchForm .btn-primary span {
+            display: none;
+        }
+    }
+
+    /* Loading state */
+    .loading {
+        position: relative;
+    }
+
+    .loading::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: 1rem;
+        width: 20px;
+        height: 20px;
+        border: 3px solid #fff;
+        border-radius: 50%;
+        border-left-color: #007bff;
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+</style>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+
+
 @if (get_setting('topbar_banner') != null)
     <div class="position-relative top-banner removable-session z-1035 d-none" data-key="top-banner" data-value="removed">
         <a href="{{ get_setting('topbar_banner_link') }}" class="d-block text-reset">
@@ -15,6 +122,33 @@
         <div class="row">
             <div class="col-lg-7 col">
                 <ul class="list-inline d-flex justify-content-between justify-content-lg-start mb-0">
+                    {{-- @if (get_setting('show_language_switcher') == 'on')
+                    <li class="list-inline-item dropdown mr-3" id="lang-change">
+                        @php
+                            if(Session::has('locale')){
+                                $locale = Session::get('locale', Config::get('app.locale'));
+                            }
+                            else{
+                                $locale = 'en';
+                            }
+                        @endphp
+                        <a href="javascript:void(0)" class="dropdown-toggle text-reset py-2" data-toggle="dropdown" data-display="static">
+                            <img src="{{ static_asset('assets/img/placeholder.jpg') }}" data-src="{{ static_asset('assets/img/flags/'.$locale.'.png') }}" class="mr-2 lazyload" alt="{{ \App\Models\Language::where('code', $locale)->first()->name }}" height="11">
+                            <span class="opacity-60">{{ \App\Models\Language::where('code', $locale)->first()->name }}</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-left">
+                            @foreach (\App\Models\Language::where('status', 1)->get() as $key => $language)
+                                <li>
+                                    <a href="javascript:void(0)" data-flag="{{ $language->code }}" class="dropdown-item @if ($locale == $language) active @endif">
+                                        <img src="{{ static_asset('assets/img/placeholder.jpg') }}" data-src="{{ static_asset('assets/img/flags/'.$language->code.'.png') }}" class="mr-1 lazyload" alt="{{ $language->name }}" height="11">
+                                        <span class="language">{{ $language->name }}</span>
+                                    </a>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </li>
+                    @endif --}}
+
 
                 </ul>
             </div>
@@ -64,107 +198,117 @@
                     @endif
 
                     <div class="col-lg-8 d-flex justify-content-end align-items-center">
-                        <ul class="list-inline mb-0">
+                       <ul class="list-inline mb-0">
 
-                            @auth
-                                <li class="list-inline-item">
-                                    @if (Auth::user()->user_type == 'seller')
-                                        <a href="{{ route('seller.dashboard') }}"
-                                            class="btn btn-outline-primary btn-xs px-3 py-1 rounded-pill">
-                                            {{ translate('My Panel') }}
-                                        </a>
-                                    @else
-                                        <a href="{{ route('dashboard') }}"
-                                            class="btn btn-outline-primary btn-xs px-3 py-1 rounded-pill">
-                                            {{ translate('My Panel') }}
-                                        </a>
-                                    @endif
-                                </li>
-                                <li class="list-inline-item">
-                                    <a href="{{ route('logout') }}"
-                                        class="btn btn-outline-danger btn-xs px-3 py-1 rounded-pill">
-                                        {{ translate('Logout') }}
+                        @auth
+                            <li class="list-inline-item">
+                                @if (Auth::user()->user_type == 'seller')
+                                    <a href="{{ route('seller.dashboard') }}" class="btn btn-outline-primary btn-xs px-3 py-1 rounded-pill">
+                                        {{ translate('My Panel') }}
                                     </a>
-                                </li>
-                            @else
-                                <li class="list-inline-item">
-                                    <a href="{{ route('user.login') }}"
-                                        class="btn btn-primary btn-xs px-3 py-1 rounded-pill">
-                                        {{ translate('Seller Login') }}
+                                @else
+                                    <a href="{{ route('dashboard') }}" class="btn btn-outline-primary btn-xs px-3 py-1 rounded-pill">
+                                        {{ translate('My Panel') }}
                                     </a>
-                                </li>
-                                <li class="list-inline-item">
-                                    <a href="{{ route('user.registration') }}"
-                                        class="btn btn-success btn-xs px-3 py-1 rounded-pill">
-                                        {{ translate('Seller Register') }}
-                                    </a>
-                                </li>
-                            @endauth
-                        </ul>
-
-                        <!-- {{-- If customer is NOT logged in --}} -->
-                        @if (!Auth::guard('customerlogin')->check())
-                            <li class="list-inline-item pl-1">
-                                <a href="{{ route('customer.login.form') }}"
-                                    class="btn btn-outline-primary btn-xs px-3 py-1 rounded-pill">
-                                    {{ translate('Customer Login') }}
+                                @endif
+                            </li>
+                            <li class="list-inline-item">
+                                <a href="{{ route('logout') }}" class="btn btn-outline-danger btn-xs px-3 py-1 rounded-pill">
+                                    {{ translate('Logout') }}
                                 </a>
                             </li>
                         @else
-                            <!-- {{-- If customer IS logged in, show dropdown --}} -->
-                            <li class="list-inline-item dropdown">
-                                <a href="#"
-                                    class="dropdown-toggle d-flex align-items-center text-dark text-decoration-none px-3 py-2"
+                            <li class="list-inline-item">
+                                <a href="{{ route('user.login') }}" class="btn btn-primary btn-xs px-3 py-1 rounded-pill">
+                                    {{ translate('Seller Login') }}
+                                </a>
+                            </li>
+                            <li class="list-inline-item">
+                                <a href="{{ route('user.registration') }}" class="btn btn-success btn-xs px-3 py-1 rounded-pill">
+                                    {{ translate('Seller Register') }}
+                                </a>
+                            </li>
+                        @endauth
+
+                        
+
+
+                        
+
+
+
+                    </ul>
+                    
+                            <!-- {{-- If customer is NOT logged in --}} -->
+                            @if (!Auth::guard('customerlogin')->check())
+                                <li class="list-inline-item">
+                                    <a href="{{ route('customer.login.form') }}" class="btn btn-outline-primary btn-xs px-3 py-1 rounded-pill">
+                                        {{ translate('Customer Login') }}
+                                    </a>
+                                </li>
+                            @else
+
+                            
+
+                                <!-- {{-- If customer IS logged in, show dropdown --}} -->
+                                <li class="list-inline-item dropdown">
+                                <a href="#" class="dropdown-toggle d-flex align-items-center text-dark text-decoration-none px-3 py-2"
                                     id="customerDropdown" data-bs-toggle="dropdown" aria-expanded="false"
                                     style="font-size: 1.1rem; font-weight: 600;">
-                                    <i class="bi bi-person-circle" style="font-size: 2rem;"></i>&nbsp;&nbsp;
-                                    {{ Auth::guard('customerlogin')->user()->name }}
+                                        <i class="bi bi-person-circle" style="font-size: 2rem;"></i>&nbsp;&nbsp;
+                                        {{ Auth::guard('customerlogin')->user()->name }}
                                 </a>
-                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="customerDropdown">
-                                    <li><a class="dropdown-item" href="{{ route('customer.dashboard') }}">Dashboard</a>
-                                    </li>
-                                    <li>
-                                        <form method="POST" action="{{ route('customer.logout') }}">
-                                            @csrf
-                                            <button type="submit" class="dropdown-item">Logout</button>
-                                        </form>
-                                    </li>
-                                </ul>
-                            </li>
-                        @endif
+
+
+
+
+                                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="customerDropdown">
+                                        <li><a class="dropdown-item" href="{{route('customer.dashboard')}}">Dashboard</a></li>
+                                        <li>
+                                            <form method="POST" action="{{ route('customer.logout') }}">
+                                                @csrf
+                                                <button type="submit" class="dropdown-item">Logout</button>
+                                            </form>
+                                        </li>
+                                    </ul>
+                                </li>
+                            @endif
 
                     </div>
                 </div>
             </div>
+
+
+
         </div>
     </div>
 </div>
 <!-- END Top Bar -->
 <style>
     ul.social.colored i {
-        color: #ffffff;
+        color: #fff;
         margin: 8px;
     }
 </style>
 <!-- END Top Bar -->
 
 <header class="@if (get_setting('header_stikcy') == 'on') sticky-top @endif z-1020 bg-white border-bottom shadow-sm">
-    <div class="position-relative logo-bar-area z-1" style="padding-top:5px; padding-bottom:5px;">
+    <div class="position-relative logo-bar-area z-1">
         <div class="container">
-            <div class="d-flex align-items-center justify-content-between">
-                <!-- Left Part: Logo & Menu -->
+            <div class="d-flex align-items-center">
                 <div class="col-auto col-xl-3 pl-0 pr-3 d-flex align-items-center">
-                    <a class="d-block py-10px mr-3 ml-0" href="{{ route('home') }}">
-                        @php $header_logo = get_setting('header_logo'); @endphp
+                    <a class="d-block py-20px mr-3 ml-0" href="{{ route('home') }}">
+                        @php
+                            $header_logo = get_setting('header_logo');
+                        @endphp
                         @if ($header_logo != null)
-                            <img src="{{ uploaded_asset($header_logo) }}" alt="{{ env('APP_NAME') }}" class="mw-100"
-                                style="height:40px; width:auto;">
+                            <img src="{{ uploaded_asset($header_logo) }}" alt="{{ env('APP_NAME') }}"
+                                class="mw-100 h-60px h-md-50px" height="50" width="70">
                         @else
                             <img src="{{ static_asset('assets/img/logo.png') }}" alt="{{ env('APP_NAME') }}"
-                                class="mw-100" style="height:40px; width:auto;">
+                                class="mw-100 h-60px h-md-50px" height="40">
                         @endif
                     </a>
-
                     @if (Route::currentRouteName() != 'home')
                         <div class="d-none d-lg-block align-self-stretch category-menu-icon-box ml-auto mr-0">
                             <div class="h-100 d-flex align-items-center" id="category-menu-icon">
@@ -176,65 +320,186 @@
                         </div>
                     @endif
                 </div>
-                <!-- Rest of your header code unchanged -->
+                <div class="d-lg-block d-block" style="margin-left: 400px">
+                    <ul class="d-flex align-items-center gap-5" style="margin-left:80px; padding: 0; list-style: none;">
+                        <!-- Icons list -->
+                        <ul class="d-flex align-items-center gap-5"
+                            style="list-style: none; padding: 0; margin: 0; gap: 25px;">
+                            <li>
+                                <a class="phone1 d-flex align-items-center justify-content-center" href=""
+                                    style="color: black;">
+                                    <img src="{{ static_asset('telephone-call_3059561.png') }}" alt="Phone Call Icon"
+                                        style="width: 30px; height: 30px;">
+                                </a>
+                            </li>
 
+                            <li>
+                                <a class="phone1 d-flex align-items-center justify-content-center" href=""
+                                    style="color: black;">
+                                    <img src="{{ static_asset('message_7699167.png') }}" alt="Phone Call Icon"
+                                        style="width: 30px; height: 30px;">
+                                </a>
+                            </li>
+                            <li>
+                                <a class="phone1 d-flex align-items-center justify-content-center" href=""
+                                    style="color: black;">
+                                    <img src="{{ static_asset('image.png') }}" alt="Phone Call Icon"
+                                        style="width: 30px; height: 30px;">
+                                </a>
+                            </li>
+                        </ul>
 
-                <!-- Right Part: Icons -->
-                <ul class="d-flex align-items-center mb-0 ml-auto" style="padding-left: 0;">
-                    <!-- Search Icon -->
-                    <li style="list-style: none; margin-left: 5px; position: relative;">
-                        <a href="#" style="color: white;">
-                            <svg xmlns="http://www.w3.org/2000/svg" height="18" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <circle cx="11" cy="11" r="8"></circle>
-                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                            </svg>
+                        <!-- Language switcher -->
+                        @if (get_setting('show_language_switcher') == 'on')
+                        <li class="dropdown" id="lang-change" style="margin-left: 30px;">
+                            @php
+                                $locale = Session::has('locale') ? Session::get('locale') : 'en';
+                            @endphp
+                            <a href="javascript:void(0)" class="dropdown-toggle text-reset py-2 d-flex align-items-center" data-toggle="dropdown">
+                                <i class="las la-globe" style="font-size: 1.5rem; margin-right: 5px;"></i>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-left">
+                                @foreach (\App\Models\Language::where('status', 1)->get() as $language)
+                                    <li>
+                                        <a href="javascript:void(0)" data-flag="{{ $language->code }}" 
+                                            class="dropdown-item @if ($locale == $language->code) active @endif">
+                                            <img src="{{ static_asset('assets/img/placeholder.jpg') }}" 
+                                                data-src="{{ static_asset('assets/img/flags/' . $language->code . '.png') }}" 
+                                                class="mr-1 lazyload" 
+                                                alt="{{ $language->name }}" 
+                                                height="15">
+                                            <span class="language text-dark">{{ $language->name }}</span>
+                                        </a>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </li>
+                    @endif
+                    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+                    <!-- Currency Switcher with Icon -->
+                    @if (get_setting('show_currency_switcher') == 'on')
+                    <li class="dropdown ml-4" id="currency-change">
+                        @php
+                            $currency_code = Session::has('currency_code') 
+                                ? Session::get('currency_code') 
+                                : \App\Models\Currency::findOrFail(get_setting('system_default_currency'))->code;
+                        @endphp
+                        <a href="javascript:void(0)" class="dropdown-toggle text-reset py-2 d-flex align-items-center" data-toggle="dropdown">
+                            <span class="currency-icon">
+                                <i class="fa-solid fa-coins"></i>
+                                <i class="fa-solid fa-dollar-sign currency-symbol"></i> 
+                            </span> {{-- Stylish Currency Icon --}}
                         </a>
+                        <ul class="dropdown-menu dropdown-menu-right">
+                            @foreach (\App\Models\Currency::where('status', 1)->get() as $currency)
+                                <li>
+                                    <a class="dropdown-item @if ($currency_code == $currency->code) active @endif" 
+                                        href="javascript:void(0)" 
+                                        data-currency="{{ $currency->code }}">
+                                        <span class="currency-icon">
+                                            <i class="fa-solid fa-money-bill-wave"></i>
+                                            <i class="fa-solid fa-dollar-sign currency-symbol"></i>
+                                        </span>
+                                        <strong>{{ $currency->name }}</strong> <span class="text-muted">({{ $currency->symbol }})</span>
+                                    </a>
+                                </li>
+                            @endforeach
+                        </ul>
                     </li>
+                @endif
+                
+                    
 
-                    <!-- Phone Icon -->
-                    <li style="list-style: none; margin-left: 15px;">
-                        <a href="#" style="color: white;">
-                            <svg xmlns="http://www.w3.org/2000/svg" height="18" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <path
-                                    d="M22 16.92V21a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1 4.18 2 2 0 0 1 3 2h4.09a2 2 0 0 1 2 1.72c.12.91.37 1.8.72 2.65a2 2 0 0 1-.45 2.11l-1.27 1.27a16.07 16.07 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.35 1.74.6 2.65.72a2 2 0 0 1 1.72 2z">
-                                </path>
-                            </svg>
+                    </ul>
+                </div>
+
+                {{-- <div class="d-lg-none  mr-0">
+                    <a class="p-2 d-block text-reset" href="javascript:void(0);" data-toggle="class-toggle" data-target=".front-header-search">
+                        <i class="las la-search la-flip-horizontal la-2x"></i>
+                    </a>
+                </div> --}}
+                {{--  --}}
+
+
+
+
+
+                {{-- <div class="d-none d-lg-none ml-3 mr-0">
+                    <div class="nav-search-box">
+                        <a href="#" class="nav-box-link">
+                            <i class="la la-search la-flip-horizontal d-inline-block nav-box-icon"></i>
                         </a>
-                    </li>
+                    </div>
+                </div> --}}
 
-                    <!-- Cart Icon with Red Badge -->
-                    <li style="list-style: none; margin-left: 15px; position: relative;">
-                        <a href="#" style="color: white; position: relative;">
-                            <svg xmlns="http://www.w3.org/2000/svg" height="18" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <circle cx="9" cy="21" r="1"></circle>
-                                <circle cx="20" cy="21" r="1"></circle>
-                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                            </svg>
-                            <!-- Red Badge -->
-                            <span
-                                style="position: absolute; top: -5px; right: -8px; background: red; color: white; border-radius: 50%; font-size: 11px; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center;">
-                                0
-                            </span>
-                        </a>
-                    </li>
-                </ul>
+                {{-- <div class="d-none d-lg-block ml-3 mr-0">
+                    <div class="" id="compare">
+                        @include('frontend.partials.compare')
+                    </div>
+                </div> --}}
+
+                {{-- <div class="d-none d-lg-block ml-3 mr-0">
+                    <div class="" id="wishlist">
+                        @include('frontend.partials.wishlist')
+                    </div>
+                </div> --}}
 
 
+                <li class="d-lg-block" style="list-style: none;margin-left:15px">
+                    <a style="color: black;margin-top:20px;" class="phone1" href=""><i
+                            style="font-size: 2em;" class="las la-phone-volume"></i></a>
+                </li>
+                <li style="list-style: none;margin-left:15px">
+                    <a style="color: black;margin-top:20px;" class="phone1" href=""><i
+                            style="font-size: 2rem;" class="lab la-rocketchat"></i></a>
+                </li>
+                <li style="list-style: none;margin-left:15px">
+                    <a style="color: black;margin-top:20px;" class="phone1" href=""><i
+                            style="font-size: 2rem;" class="las la-eye-dropper"></i></a>
+                </li>
 
-                <!-- Optional Cart Icon -->
-                <div class="d-none align-self-stretch ml-3 mr-0" data-hover="dropdown">
+                <div class="d-none   align-self-stretch ml-3 mr-0" data-hover="dropdown">
                     <div class="nav-cart-box dropdown h-100" id="cart_items">
                         @include('frontend.partials.cart')
                     </div>
                 </div>
+
             </div>
         </div>
+
+
+        {{-- <div class="flex-grow-1 col-md-10 front-header-search d-flex align-items-center bg-white" >
+            <div class="position-relative flex-grow-1">
+                <form action="{{ route('search') }}" method="GET" class="stop-propagation">
+                    <div class="d-flex position-relative align-items-center">
+                        <div class="d-lg-none" data-toggle="class-toggle" data-target=".front-header-search">
+                            <button class="btn px-2" type="button"><i class="la la-2x la-long-arrow-left"></i></button>
+                        </div>
+                        <div class="input-group">
+                            <input type="text" class="border-0 border-lg form-control" id="search" name="keyword" @isset($query)
+                                value="{{ $query }}"
+                            @endisset placeholder="{{translate('I am shopping for...')}}" autocomplete="off">
+                            <div class="input-group-append d-none d-lg-block">
+                                <button class="btn btn-primary" type="submit">
+                                    <i class="la la-search la-flip-horizontal fs-18"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <div class="typed-search-box stop-propagation document-click-d-none d-none  bg-white rounded shadow-lg position-absolute left-0 top-100 w-100" style="min-height: 200px">
+                    <div class="search-preloader absolute-top-center">
+                        <div class="dot-loader"><div></div><div></div><div></div></div>
+                    </div>
+                    <div class="search-nothing d-none p-3 text-center fs-16">
+
+                    </div>
+                    <div id="search-content" class="text-left">
+                    </div>
+                </div>
+            </div>
+        </div> --}}
 
         @if (Route::currentRouteName() != 'home')
             <div class="hover-category-menu position-absolute w-100 top-100 left-0 right-0 d-none z-3"
@@ -249,127 +514,139 @@
             </div>
         @endif
     </div>
+
+
+    {{-- @if (get_setting('header_menu_labels') != null)
+        <div class="bg-white border-top border-gray-200 py-1 d-none d-lg-block">
+            <div class="container">
+                <ul class="list-inline mb-0 pl-0 mobile-hor-swipe text-center">
+                    @foreach (json_decode(get_setting('header_menu_labels'), true) as $key => $value)
+                    <li class="list-inline-item mr-0">
+                        <a href="{{ json_decode( get_setting('header_menu_links'), true)[$key] }}" class="opacity-60 fs-14 px-3 py-2 d-inline-block fw-600 hov-opacity-100 text-reset">
+                            {{ translate($value) }}
+                        </a>
+                    </li>
+                    @endforeach
+                </ul>
+            </div>
+        </div>
+    @endif --}}
+
 </header>
 
 
 <!-- Location Search Container -->
-<section class="location-search-section">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-12">
-                <div class="card search-card animate-fade-in">
-                    <!-- Card Header -->
-                    <div class="card-header">
-                        <h3 class="search-title">
-                            <i class="fas fa-map-marker-alt"></i>
-                            Find Products Near You
-                        </h3>
-                    </div>
-
-                    <!-- Card Body -->
-                    <div class="card-body">
-                        <form id="locationSearchForm">
-                            <!-- Location Filters -->
-                            <div class="location-filters">
-                                <h5 class="filter-title">
-                                    <i class="fas fa-filter"></i>
-                                    Select Your Location
-                                </h5>
-
-                                <div class="row g-4">
-                                    <!-- Division -->
-                                    <div class="col-6 col-md-2">
-                                        <label class="form-label">Division</label>
-                                        <select class="form-select" id="division" required>
-                                            <option value="">Select Division</option>
-                                            <option value="rajshahi">Rajshahi</option>
-                                            <option value="dhaka">Dhaka</option>
-                                            <option value="chittagong">Chittagong</option>
-                                            <option value="khulna">Khulna</option>
-                                            <option value="sylhet">Sylhet</option>
-                                            <option value="barisal">Barisal</option>
-                                            <option value="rangpur">Rangpur</option>
-                                            <option value="mymensingh">Mymensingh</option>
-                                        </select>
-                                    </div>
-
-                                    <!-- Zilla -->
-                                    <div class="col-6 col-md-2">
-                                        <label class="form-label">Zilla</label>
-                                        <select class="form-select" id="zilla">
-                                            <option value="">Select Zilla</option>
-                                            <option value="pabna">Pabna</option>
-                                            <option value="natore">Natore</option>
-                                            <option value="sirajganj">Sirajganj</option>
-                                            <option value="bogura">Bogura</option>
-                                        </select>
-                                    </div>
-
-                                    <!-- Upozilla -->
-                                    <div class="col-6 col-md-2">
-                                        <label class="form-label">Upozilla</label>
-                                        <select class="form-select" id="upozilla">
-                                            <option value="">Select Upozilla</option>
-                                            <option value="bera">Bera</option>
-                                            <option value="santhia">Santhia</option>
-                                            <option value="faridpur">Faridpur</option>
-                                            <option value="ishwardi">Ishwardi</option>
-                                        </select>
-                                    </div>
-
-                                    <!-- Union -->
-                                    <div class="col-6 col-md-2">
-                                        <label class="form-label">Union</label>
-                                        <select class="form-select" id="union">
-                                            <option value="">Select Union</option>
-                                            <option value="union1">Union 1</option>
-                                            <option value="union2">Union 2</option>
-                                            <option value="union3">Union 3</option>
-                                            <option value="union4">Union 4</option>
-                                            <option value="union5">Union 5</option>
-                                        </select>
-                                    </div>
-
-                                    <!-- Bazar -->
-                                    <div class="col-6 col-md-2">
-                                        <label class="form-label">Bazar</label>
-                                        <select class="form-select" id="bazar">
-                                            <option value="">Select Bazar</option>
-                                            <option value="bera-bazar">Bera Bazar</option>
-                                            <option value="central-bazar">Central Bazar</option>
-                                            <option value="new-market">New Market</option>
-                                            <option value="city-center">City Center</option>
-                                        </select>
-                                    </div>
-
-                                    <!-- Search Button -->
-                                    <div class="col-6 col-md-2 d-flex align-items-end">
-                                        <button type="button" class="btn search-btn w-100" id="locationSearchBtn">
-                                            <i class="fas fa-search"></i>
-                                            Search
-                                        </button>
-                                    </div>
-                                </div>
+<div class="  col-lg-12 ">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card shadow-sm">
+                <div class="card-body" style="margin-left: 100px">
+                    <form id="locationSearchForm">
+                        <!-- Location Filters -->
+                        <div class="row g-2 mb-5">
+                            <!-- District -->
+                            <div class="col-6 col-md-2">
+                                <select class="form-select form-control" id="division" required>
+                                    <option value="">Select Division</option>
+                                    <option value="">Rajshahi</option>
+                                    <!-- Options populated dynamically -->
+                                </select>
                             </div>
 
-                            <!-- Main Search Input -->
-                            <div class="search-bar-container">
-                                <form class="search-bar-form" action="#" method="GET">
-                                    <i class="fas fa-search search-icon"></i>
-                                    <input type="text" class="search-input" name="keyword"
-                                        placeholder="I am shopping for...">
-                                    <button type="submit" class="search-button">Search</button>
+                            <!-- Zila -->
+                            <div class="col-6 col-md-2">
+                                <select class="form-select form-control" id="zila">
+                                    <option value="">Select Zilla</option>
+                                    <option value="">Pabna</option>
+                                </select>
+                            </div>
+
+                            <!-- Upozilla -->
+                            <div class="col-6 col-md-2">
+                                <select class="form-select form-control" id="upozilla">
+                                    <option value="">Select Upozilla</option>
+                                    <option value="">Bera</option>
+                                </select>
+                            </div>
+
+                            <!-- Union -->
+                            <div class="col-6 col-md-2">
+                                <select class="form-select form-control" id="union">
+                                    <option value="">Select Union</option>
+                                    <option value="">9</option>
+                                </select>
+                            </div>
+
+                            <!-- Bazar -->
+                            <div class="col-6 col-md-2">
+                                <select class="form-select form-control" id="bazar">
+                                    <option value="">Select Bazar</option>
+                                    <option value="">Bera Bazar</option>
+                                </select>
+                            </div>
+
+                            <!-- Search Input -->
+                            <div class="col-12 col-md-8 col-lg-10 my-3">
+                                <form action="{{ route('search') }}" method="GET" class="stop-propagation">
+                                    <div class="d-flex position-relative align-items-center">
+                                        <div class="input-group">
+                                            <input type="text" class="border-1 border-lg form-control"
+                                                id="search" name="keyword"
+                                                @isset($query)
+                                                        value="{{ $query }}"
+                                                    @endisset
+                                                placeholder="{{ translate('I am shopping for...') }}"
+                                                autocomplete="off">
+                                            <div class="input-group-append d-block d-lg-block">
+                                                <button class="btn btn-primary" type="submit">
+                                                    <i class="la la-search la-flip-horizontal fs-18"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </form>
                             </div>
+                        </div>
 
+                        <!-- Advanced Options -->
+                        {{-- <div class="advanced-options collapse" id="advancedOptions">
+                                    <div class="row g-3">
+                                        <div class="col-12 col-md-4">
+                                            <select class="form-select" id="category">
+                                                <option value="">All Categories</option>
+                                                <!-- Category options -->
+                                            </select>
+                                        </div>
+                                        <div class="col-12 col-md-4">
+                                            <input type="number"
+                                                   class="form-control"
+                                                   placeholder="Price range (min)"
+                                                   id="priceMin">
+                                        </div>
+                                        <div class="col-12 col-md-4">
+                                            <input type="number"
+                                                   class="form-control"
+                                                   placeholder="Price range (max)"
+                                                   id="priceMax">
+                                        </div>
+                                    </div>
+                                </div>
 
-                        </form>
-                    </div>
+                                <div class="text-end mt-3">
+                                    <a href="#advancedOptions"
+                                       class="text-decoration-none"
+                                       data-bs-toggle="collapse"
+                                       role="button">
+                                        <i class="fas fa-sliders-h me-2"></i>
+                                        Advanced Options
+                                    </a>
+                                </div> --}}
+                    </form>
                 </div>
             </div>
         </div>
     </div>
-</section>
+</div>
 
 
 
@@ -384,8 +661,6 @@
         </div>
     </div>
 </div>
-
-
 
 <script>
     document.getElementById('signup-signin-btn').addEventListener('click', function() {
@@ -486,1308 +761,5 @@
                 });
             }, 1500);
         });
-    });
-</script>
-<style>
-    /* nav 2 */
-
-    .search-bar-container {
-        max-width: 800px;
-        margin: 20px auto;
-        padding: 0 20px;
-    }
-
-    .search-bar-form {
-        position: relative;
-        display: flex;
-        align-items: center;
-        background-color: #1a1a1a;
-        border-radius: 50px;
-        padding: 4px;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-    }
-
-    .search-icon {
-        position: absolute;
-        left: 24px;
-        color: #9ca3af;
-        font-size: 18px;
-        pointer-events: none;
-        z-index: 2;
-    }
-
-    .search-input {
-        flex: 1;
-        padding: 14px 20px 14px 50px;
-        border: none;
-        background: transparent;
-        color: white;
-        font-size: 16px;
-        outline: none;
-        border-radius: 50px;
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-
-    .search-input::placeholder {
-        color: #9ca3af;
-        font-weight: 400;
-    }
-
-    .search-input:focus {
-        outline: none;
-    }
-
-    .search-button {
-        background-color: #f97316;
-        color: white;
-        border: none;
-        padding: 12px 24px;
-        border-radius: 50px;
-        font-weight: 600;
-        font-size: 14px;
-        white-space: nowrap;
-        transition: all 0.3s ease;
-        margin-left: 8px;
-        cursor: pointer;
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-
-    .search-button:hover {
-        background-color: #ea580c;
-        transform: translateY(-1px);
-        box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
-    }
-
-    .search-button:active {
-        transform: translateY(0);
-    }
-
-    /* Responsive Design */
-    @media (max-width: 768px) {
-        .search-bar-container {
-            margin: 15px auto;
-            padding: 0 15px;
-        }
-
-        .search-input {
-            font-size: 14px;
-            padding: 12px 16px 12px 45px;
-        }
-
-        .search-button {
-            padding: 10px 20px;
-            font-size: 13px;
-        }
-
-        .search-icon {
-            left: 20px;
-            font-size: 16px;
-        }
-    }
-
-    @media (max-width: 480px) {
-        .search-bar-form {
-            padding: 3px;
-        }
-
-        .search-input {
-            padding: 10px 12px 10px 40px;
-        }
-
-        .search-button {
-            padding: 8px 16px;
-            margin-left: 5px;
-        }
-    }
-</style>
-
-<style>
-    /* Main Header Background */
-    header.bg-white {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
-        backdrop-filter: blur(10px) !important;
-        -webkit-backdrop-filter: blur(10px) !important;
-        border: 1px solid rgba(255, 255, 255, 0.1) !important;
-        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37) !important;
-    }
-
-    /* Logo Area Styling */
-    .logo-bar-area {
-        background: rgba(255, 255, 255, 0.1) !important;
-        backdrop-filter: blur(15px) !important;
-        border-radius: 0 0 15px 15px !important;
-        padding: 10px 0 !important;
-    }
-
-    /* Company Logo Styling */
-    .logo-bar-area img {
-        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2)) !important;
-        transition: transform 0.3s ease !important;
-    }
-
-    .logo-bar-area img:hover {
-        transform: scale(1.05) !important;
-    }
-
-    /* Icons Container Styling */
-    .logo-bar-area ul {
-        background: rgba(255, 255, 255, 0.1) !important;
-        backdrop-filter: blur(10px) !important;
-        border-radius: 25px !important;
-        padding: 10px 20px !important;
-        margin: 0 !important;
-    }
-
-    /* Individual Icon Styling */
-    .logo-bar-area li a {
-        color: #ffffff !important;
-        background: rgba(255, 255, 255, 0.1) !important;
-        border-radius: 50% !important;
-        width: 50px !important;
-        height: 50px !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        transition: all 0.3s ease !important;
-        backdrop-filter: blur(5px) !important;
-        border: 1px solid rgba(255, 255, 255, 0.2) !important;
-    }
-
-    .logo-bar-area li a:hover {
-        background: rgba(255, 255, 255, 0.2) !important;
-        transform: translateY(-2px) !important;
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3) !important;
-    }
-
-    /* Phone Call Icon Styling */
-    .phone1 {
-        position: relative !important;
-    }
-
-    .phone1::before {
-        content: '' !important;
-        position: absolute !important;
-        top: -5px !important;
-        right: -5px !important;
-        width: 12px !important;
-        height: 12px !important;
-        background: #e74c3c !important;
-        border-radius: 50% !important;
-        animation: pulse 2s infinite !important;
-    }
-
-    /* Chat Icon Styling */
-    .lab.la-rocketchat {
-        color: #ffffff !important;
-        position: relative !important;
-    }
-
-    .lab.la-rocketchat::after {
-        content: '' !important;
-        position: absolute !important;
-        top: -3px !important;
-        right: -3px !important;
-        width: 8px !important;
-        height: 8px !important;
-        background: #27ae60 !important;
-        border-radius: 50% !important;
-        animation: blink 1.5s infinite !important;
-    }
-
-    /* Language Switcher Styling */
-    #lang-change .dropdown-toggle {
-        background: rgba(255, 255, 255, 0.1) !important;
-        border: 1px solid rgba(255, 255, 255, 0.2) !important;
-        border-radius: 25px !important;
-        padding: 8px 15px !important;
-        color: #ffffff !important;
-        transition: all 0.3s ease !important;
-    }
-
-    #lang-change .dropdown-toggle:hover {
-        background: rgba(255, 255, 255, 0.2) !important;
-        transform: translateY(-2px) !important;
-    }
-
-    #lang-change .dropdown-menu {
-        background: rgba(255, 255, 255, 0.95) !important;
-        backdrop-filter: blur(15px) !important;
-        border: 1px solid rgba(255, 255, 255, 0.2) !important;
-        border-radius: 15px !important;
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
-    }
-
-    #lang-change .dropdown-item {
-        color: #333 !important;
-        transition: all 0.3s ease !important;
-    }
-
-    #lang-change .dropdown-item:hover {
-        background: rgba(102, 126, 234, 0.1) !important;
-        transform: translateX(5px) !important;
-    }
-
-    /* Currency Switcher Styling */
-    #currency-change .dropdown-toggle {
-        background: rgba(255, 255, 255, 0.1) !important;
-        border: 1px solid rgba(255, 255, 255, 0.2) !important;
-        border-radius: 25px !important;
-        padding: 8px 15px !important;
-        color: #ffffff !important;
-        transition: all 0.3s ease !important;
-    }
-
-    #currency-change .dropdown-toggle:hover {
-        background: rgba(255, 255, 255, 0.2) !important;
-        transform: translateY(-2px) !important;
-    }
-
-    #currency-change .dropdown-menu {
-        background: rgba(255, 255, 255, 0.95) !important;
-        backdrop-filter: blur(15px) !important;
-        border: 1px solid rgba(255, 255, 255, 0.2) !important;
-        border-radius: 15px !important;
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
-    }
-
-    /* Currency Icon Animation */
-    .currency-icon {
-        position: relative !important;
-        display: inline-block !important;
-    }
-
-    .currency-icon .fa-coins {
-        animation: rotate 3s linear infinite !important;
-    }
-
-    .currency-icon .fa-dollar-sign {
-        position: absolute !important;
-        top: 50% !important;
-        left: 50% !important;
-        transform: translate(-50%, -50%) !important;
-        font-size: 0.8em !important;
-    }
-
-    /* Theme Change Option Styling */
-    .las.la-eye-dropper {
-        color: #ffffff !important;
-        transition: all 0.3s ease !important;
-    }
-
-    .las.la-eye-dropper:hover {
-        color: #f39c12 !important;
-        transform: rotate(15deg) !important;
-    }
-
-    /* Category Menu Icon Styling */
-    .category-menu-icon-box .dropdown-toggle {
-        background: rgba(255, 255, 255, 0.1) !important;
-        border: 1px solid rgba(255, 255, 255, 0.2) !important;
-        transition: all 0.3s ease !important;
-    }
-
-    .category-menu-icon-box .dropdown-toggle:hover {
-        background: rgba(255, 255, 255, 0.2) !important;
-        transform: scale(1.05) !important;
-    }
-
-    /* Sticky Header Effect */
-    header.sticky-top {
-        backdrop-filter: blur(20px) !important;
-        -webkit-backdrop-filter: blur(20px) !important;
-        background: rgba(102, 126, 234, 0.8) !important;
-        transition: all 0.3s ease !important;
-    }
-
-    /* Animations */
-    @keyframes pulse {
-        0% {
-            transform: scale(1);
-            opacity: 1;
-        }
-
-        50% {
-            transform: scale(1.2);
-            opacity: 0.7;
-        }
-
-        100% {
-            transform: scale(1);
-            opacity: 1;
-        }
-    }
-
-    @keyframes blink {
-
-        0%,
-        50% {
-            opacity: 1;
-        }
-
-        51%,
-        100% {
-            opacity: 0;
-        }
-    }
-
-    @keyframes rotate {
-        from {
-            transform: rotate(0deg);
-        }
-
-        to {
-            transform: rotate(360deg);
-        }
-    }
-
-    /* Responsive Design */
-    @media (max-width: 768px) {
-        .logo-bar-area {
-            padding: 5px 0 !important;
-        }
-
-        .logo-bar-area ul {
-            padding: 5px 10px !important;
-            gap: 10px !important;
-        }
-
-        .logo-bar-area li a {
-            width: 40px !important;
-            height: 40px !important;
-        }
-    }
-
-    /* Hover Category Menu Styling */
-    .hover-category-menu {
-        background: rgba(255, 255, 255, 0.95) !important;
-        backdrop-filter: blur(15px) !important;
-        border-radius: 0 0 15px 15px !important;
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
-    }
-
-    /* Additional Visual Enhancements */
-    .logo-bar-area::before {
-        content: '' !important;
-        position: absolute !important;
-        top: 0 !important;
-        left: 0 !important;
-        right: 0 !important;
-        height: 2px !important;
-        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent) !important;
-        animation: shimmer 2s infinite !important;
-    }
-
-    @keyframes shimmer {
-        0% {
-            transform: translateX(-100%);
-        }
-
-        100% {
-            transform: translateX(100%);
-        }
-    }
-</style>
-
-<style>
-    /* find location */
-    /* Reset and Base Styles */
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-    }
-
-    body {
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-        line-height: 1.6;
-        color: #333;
-    }
-
-    /* Container and Grid System */
-    .container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 15px;
-    }
-
-    .row {
-        display: flex;
-        flex-wrap: wrap;
-        margin: 0 -15px;
-    }
-
-    .justify-content-center {
-        justify-content: center;
-    }
-
-    .col-12 {
-        width: 100%;
-        padding: 0 15px;
-    }
-
-    .col-6 {
-        width: 50%;
-        padding: 0 15px;
-    }
-
-    .col-md-2 {
-        width: 16.666667%;
-        padding: 0 15px;
-    }
-
-    .g-4>* {
-        margin-bottom: 1.5rem;
-    }
-
-    .d-flex {
-        display: flex;
-    }
-
-    .align-items-end {
-        align-items: flex-end;
-    }
-
-    .w-100 {
-        width: 100%;
-    }
-
-    /* Main Section */
-    .location-search-section {
-        min-height: 100vh;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        padding: 60px 0;
-        position: relative;
-    }
-
-    .location-search-section::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: linear-gradient(45deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
-        pointer-events: none;
-    }
-
-    /* Card Styles */
-    .search-card {
-        background: rgba(255, 255, 255, 0.95);
-        backdrop-filter: blur(20px);
-        border-radius: 24px;
-        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        overflow: hidden;
-        position: relative;
-    }
-
-    .card-header {
-        background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-        color: white;
-        padding: 30px;
-        text-align: center;
-        border-bottom: none;
-    }
-
-    .search-title {
-        font-size: 2.5rem;
-        font-weight: 700;
-        margin: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 15px;
-    }
-
-    .search-title i {
-        font-size: 2.2rem;
-        color: #fbbf24;
-    }
-
-    .card-body {
-        padding: 40px;
-    }
-
-    /* Location Filters */
-    .location-filters {
-        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-        border-radius: 20px;
-        padding: 30px;
-        margin-bottom: 40px;
-        border: 1px solid rgba(148, 163, 184, 0.2);
-    }
-
-    .filter-title {
-        font-size: 1.5rem;
-        font-weight: 600;
-        color: #475569;
-        margin-bottom: 25px;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-    }
-
-    .filter-title i {
-        color: #6366f1;
-    }
-
-    /* Form Elements */
-    .form-label {
-        display: block;
-        font-weight: 600;
-        color: #374151;
-        margin-bottom: 8px;
-        font-size: 0.9rem;
-    }
-
-    .form-select {
-        width: 100%;
-        padding: 12px 16px;
-        border: 2px solid #e5e7eb;
-        border-radius: 12px;
-        background: white;
-        font-size: 1rem;
-        color: #374151;
-        transition: all 0.3s ease;
-        appearance: none;
-        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
-        background-position: right 12px center;
-        background-repeat: no-repeat;
-        background-size: 16px;
-        padding-right: 40px;
-    }
-
-    .form-select:focus {
-        outline: none;
-        border-color: #f97316;
-        box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
-        transform: translateY(-2px);
-    }
-
-    .form-select:hover {
-        border-color: #d1d5db;
-        transform: translateY(-1px);
-    }
-
-    /* Search Button */
-    .search-btn {
-        background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
-        color: white;
-        border: none;
-        padding: 12px 20px;
-        border-radius: 12px;
-        font-weight: 600;
-        font-size: 1rem;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3);
-    }
-
-    .search-btn:hover {
-        background: linear-gradient(135deg, #ea580c 0%, #dc2626 100%);
-        transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(249, 115, 22, 0.4);
-    }
-
-    .search-btn:active {
-        transform: translateY(0);
-    }
-
-    /* Main Search Bar */
-    .search-bar-container {
-        max-width: 800px;
-        margin: 0 auto;
-        padding: 0 20px;
-    }
-
-    .search-bar-form {
-        position: relative;
-        display: flex;
-        align-items: center;
-        background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-        border-radius: 50px;
-        padding: 6px;
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .search-icon {
-        position: absolute;
-        left: 24px;
-        color: #94a3b8;
-        font-size: 18px;
-        pointer-events: none;
-        z-index: 2;
-    }
-
-    .search-input {
-        flex: 1;
-        padding: 16px 20px 16px 55px;
-        border: none;
-        background: transparent;
-        color: white;
-        font-size: 16px;
-        outline: none;
-        border-radius: 50px;
-        font-family: inherit;
-    }
-
-    .search-input::placeholder {
-        color: #94a3b8;
-        font-weight: 400;
-    }
-
-    .search-input:focus {
-        outline: none;
-    }
-
-    .search-button {
-        background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
-        color: white;
-        border: none;
-        padding: 14px 28px;
-        border-radius: 50px;
-        font-weight: 600;
-        font-size: 15px;
-        white-space: nowrap;
-        transition: all 0.3s ease;
-        margin-left: 8px;
-        cursor: pointer;
-        font-family: inherit;
-        box-shadow: 0 4px 15px rgba(249, 115, 22, 0.4);
-    }
-
-    .search-button:hover {
-        background: linear-gradient(135deg, #ea580c 0%, #dc2626 100%);
-        transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(249, 115, 22, 0.5);
-    }
-
-    .search-button:active {
-        transform: translateY(0);
-    }
-
-    /* Animation */
-    .animate-fade-in {
-        animation: fadeInUp 0.8s ease-out;
-    }
-
-    @keyframes fadeInUp {
-        from {
-            opacity: 0;
-            transform: translateY(30px);
-        }
-
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    /* Responsive Design */
-    @media (max-width: 1024px) {
-        .col-md-2 {
-            width: 33.333333%;
-        }
-    }
-
-    @media (max-width: 768px) {
-        .location-search-section {
-            padding: 40px 0;
-        }
-
-        .search-title {
-            font-size: 2rem;
-        }
-
-        .card-body {
-            padding: 25px;
-        }
-
-        .location-filters {
-            padding: 20px;
-        }
-
-        .col-md-2 {
-            width: 50%;
-        }
-
-        .col-6 {
-            width: 100%;
-        }
-
-        .search-bar-container {
-            margin: 15px auto;
-            padding: 0 15px;
-        }
-
-        .search-input {
-            font-size: 14px;
-            padding: 14px 16px 14px 50px;
-        }
-
-        .search-button {
-            padding: 12px 24px;
-            font-size: 14px;
-        }
-
-        .search-icon {
-            left: 20px;
-            font-size: 16px;
-        }
-    }
-
-    @media (max-width: 480px) {
-        .search-title {
-            font-size: 1.5rem;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .card-header {
-            padding: 20px;
-        }
-
-        .card-body {
-            padding: 20px;
-        }
-
-        .location-filters {
-            padding: 15px;
-        }
-
-        .search-bar-form {
-            padding: 4px;
-        }
-
-        .search-input {
-            padding: 12px 12px 12px 45px;
-            font-size: 14px;
-        }
-
-        .search-button {
-            padding: 10px 20px;
-            margin-left: 5px;
-            font-size: 13px;
-        }
-
-        .search-icon {
-            left: 18px;
-            font-size: 15px;
-        }
-    }
-</style>
-
-{{-- <style>
-    /* Find Products */
-    :root {
-        --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-        --success-gradient: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
-    }
-
-    .location-search-section {
-        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-        padding: 15px 0;
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        margin-top: -90px;
-    }
-
-    .search-card {
-        background: white;
-        border-radius: 25px;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
-        border: none;
-        overflow: hidden;
-        position: relative;
-    }
-
-    .search-card::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 5px;
-        background: var(--primary-gradient);
-    }
-
-    .card-header {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        border: none;
-        padding: 25px 30px;
-        border-radius: 0;
-    }
-
-    .search-title {
-        font-size: 24px;
-        font-weight: 700;
-        margin: 0;
-        display: flex;
-        align-items: center;
-    }
-
-    .search-title i {
-        margin-right: 15px;
-        font-size: 28px;
-        animation: pulse 2s infinite;
-    }
-
-    .card-body {
-        padding: 40px;
-    }
-
-    .form-label {
-        font-weight: 600;
-        color: #495057;
-        margin-bottom: 8px;
-        font-size: 14px;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }
-
-    .form-select,
-    .form-control {
-        border: 2px solid #e9ecef;
-        border-radius: 15px;
-        padding: 15px 20px;
-        font-size: 16px;
-        transition: all 0.3s ease;
-        background: #f8f9fa;
-    }
-
-    .form-select:focus,
-    .form-control:focus {
-        border-color: #667eea;
-        box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.15);
-        background: white;
-        transform: translateY(-2px);
-    }
-
-    .form-select:hover,
-    .form-control:hover {
-        border-color: #667eea;
-        background: white;
-    }
-
-    /* .search-input-group {
-        position: relative;
-        margin-top: 30px;
-    } */
-
-    /* .main-search-input {
-        border: 3px solid #e9ecef;
-        border-radius: 20px;
-        padding: 20px 25px;
-        font-size: 18px;
-        background: #f8f9fa;
-        transition: all 0.3s ease;
-    } */
-
-    /* .main-search-input:focus {
-        border-color: #667eea;
-        box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.15);
-        background: white;
-        transform: translateY(-3px);
-        padding-top: 50px;
-    } */
-
-    .search-btn {
-        background: var(--primary-gradient);
-        border: none;
-        border-radius: 20px;
-        padding: 20px 40px;
-        color: white;
-        font-weight: 700;
-        font-size: 16px;
-        transition: all 0.3s ease;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-    }
-
-    .search-btn:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
-        background: var(--secondary-gradient);
-    }
-
-    .search-btn i {
-        margin-right: 10px;
-        font-size: 18px;
-    }
-
-
-    .location-tag {
-        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-        border: 2px solid #dee2e6;
-        border-radius: 25px;
-        padding: 8px 20px;
-        margin: 5px;
-        font-size: 14px;
-        font-weight: 500;
-        transition: all 0.3s ease;
-        color: #495057;
-    }
-
-    .location-tag:hover {
-        background: var(--primary-gradient);
-        color: white;
-        border-color: transparent;
-        transform: translateY(-2px);
-        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
-    }
-
-    .location-filters {
-        background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
-        border-radius: 20px;
-        padding: 30px;
-        margin-bottom: 30px;
-        border: 2px solid #e9ecef;
-    }
-
-    .filter-title {
-        color: #495057;
-        font-weight: 700;
-        margin-bottom: 25px;
-        font-size: 18px;
-        display: flex;
-        align-items: center;
-    }
-
-    .filter-title i {
-        margin-right: 10px;
-        color: #667eea;
-    }
-
-    /* Animations */
-    @keyframes pulse {
-        0% {
-            transform: scale(1);
-        }
-
-        50% {
-            transform: scale(1.1);
-        }
-
-        100% {
-            transform: scale(1);
-        }
-    }
-
-    @keyframes fadeInUp {
-        from {
-            opacity: 0;
-            transform: translateY(30px);
-        }
-
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    .animate-fade-in {
-        animation: fadeInUp 0.8s ease-out;
-    }
-
-    /* Loading Animation */
-    .loading {
-        position: relative;
-    }
-
-    .loading::after {
-        content: "";
-        position: absolute;
-        top: 50%;
-        right: 20px;
-        width: 20px;
-        height: 20px;
-        border: 3px solid #f3f3f3;
-        border-radius: 50%;
-        border-top: 3px solid #667eea;
-        animation: spin 1s linear infinite;
-        transform: translateY(-50%);
-    }
-
-    @keyframes spin {
-        0% {
-            transform: translateY(-50%) rotate(0deg);
-        }
-
-        100% {
-            transform: translateY(-50%) rotate(360deg);
-        }
-    }
-
-    /* Responsive Design */
-    @media (max-width: 768px) {
-        .card-body {
-            padding: 25px;
-        }
-
-        .search-title {
-            font-size: 20px;
-        }
-
-        /* .main-search-input {
-            padding: 15px 20px;
-            font-size: 16px;
-        } */
-
-        .search-btn {
-            padding: 15px 25px;
-            font-size: 14px;
-        }
-
-        .location-filters {
-            padding: 20px;
-        }
-
-        .location-search-section {
-            margin-top: 0px !important;
-        }
-    }
-
-    /* Success State */
-    .form-select.success,
-    .form-control.success {
-        border-color: #28a745;
-        background: #f8fff9;
-    }
-
-    .form-select.success:focus,
-    .form-control.success:focus {
-        border-color: #28a745;
-        box-shadow: 0 0 0 0.25rem rgba(40, 167, 69, 0.15);
-    }
-
-    /*
-    #locationSearchForm button.second-btn {
-        padding: 5px;
-        margin-left: 4px;
-    } */
-
-    /* #locationSearchForm input.main-search-input {
-        border-radius: 14px;
-        padding-right: 4px;
-    } */
-
-    @media (max-width: 768px) {
-        .custom-icon-list li {
-            margin-left: 10px !important;
-        }
-
-        .custom-icon-list svg {
-            height: 22px;
-        }
-    }
-</style> --}}
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        // Location hierarchy data
-        const locationData = {
-            divisions: {
-                'rajshahi': 'Rajshahi',
-                'dhaka': 'Dhaka',
-                'chittagong': 'Chittagong',
-                'khulna': 'Khulna',
-                'sylhet': 'Sylhet',
-                'barisal': 'Barisal',
-                'rangpur': 'Rangpur',
-                'mymensingh': 'Mymensingh'
-            },
-            zillas: {
-                'rajshahi': ['Pabna', 'Natore', 'Sirajganj', 'Bogura', 'Joypurhat'],
-                'dhaka': ['Dhaka', 'Faridpur', 'Gazipur', 'Gopalganj', 'Kishoreganj'],
-                'chittagong': ['Chittagong', 'Cox\'s Bazar', 'Rangamati', 'Bandarban'],
-                'khulna': ['Khulna', 'Jessore', 'Satkhira', 'Bagerhat']
-            },
-            upozilas: {
-                'pabna': ['Bera', 'Santhia', 'Faridpur', 'Ishwardi', 'Atghoria'],
-                'natore': ['Natore Sadar', 'Singra', 'Baraigram', 'Bagatipara'],
-                'dhaka': ['Dhanmondi', 'Gulshan', 'Mohammadpur', 'Tejgaon']
-            }
-        };
-
-        // Get form elements
-        const divisionSelect = document.getElementById('division');
-        const zillaSelect = document.getElementById('zilla');
-        const upozillaSelect = document.getElementById('upozilla');
-        const unionSelect = document.getElementById('union');
-        const bazarSelect = document.getElementById('bazar');
-        const searchBtn = document.getElementById('locationSearchBtn');
-        const mainForm = document.getElementById('locationSearchForm');
-
-        // Division change handler
-        divisionSelect.addEventListener('change', function() {
-            const selectedDivision = this.value;
-
-            // Reset dependent dropdowns
-            resetSelect(zillaSelect, 'Select Zilla');
-            resetSelect(upozillaSelect, 'Select Upozilla');
-            resetSelect(unionSelect, 'Select Union');
-            resetSelect(bazarSelect, 'Select Bazar');
-
-            if (selectedDivision && locationData.zillas[selectedDivision]) {
-                populateSelect(zillaSelect, locationData.zillas[selectedDivision]);
-                zillaSelect.disabled = false;
-                addSuccessClass(divisionSelect);
-            } else {
-                zillaSelect.disabled = true;
-                removeSuccessClass(divisionSelect);
-            }
-        });
-
-        // Zilla change handler
-        zillaSelect.addEventListener('change', function() {
-            const selectedZilla = this.value.toLowerCase();
-
-            // Reset dependent dropdowns
-            resetSelect(upozillaSelect, 'Select Upozilla');
-            resetSelect(unionSelect, 'Select Union');
-            resetSelect(bazarSelect, 'Select Bazar');
-
-            if (selectedZilla && locationData.upozilas[selectedZilla]) {
-                populateSelect(upozillaSelect, locationData.upozilas[selectedZilla]);
-                upozillaSelect.disabled = false;
-                addSuccessClass(zillaSelect);
-            } else {
-                upozillaSelect.disabled = true;
-                removeSuccessClass(zillaSelect);
-            }
-        });
-
-        // Upozilla change handler
-        upozillaSelect.addEventListener('change', function() {
-            if (this.value) {
-                addSuccessClass(this);
-                // Enable union dropdown
-                unionSelect.disabled = false;
-            } else {
-                removeSuccessClass(this);
-                unionSelect.disabled = true;
-            }
-        });
-
-        // Union change handler
-        unionSelect.addEventListener('change', function() {
-            if (this.value) {
-                addSuccessClass(this);
-                // Enable bazar dropdown
-                bazarSelect.disabled = false;
-            } else {
-                removeSuccessClass(this);
-                bazarSelect.disabled = true;
-            }
-        });
-
-        // Bazar change handler
-        bazarSelect.addEventListener('change', function() {
-            if (this.value) {
-                addSuccessClass(this);
-            } else {
-                removeSuccessClass(this);
-            }
-        });
-
-        // Search button click handler
-        searchBtn.addEventListener('click', function() {
-            this.classList.add('loading');
-
-            // Simulate API call
-            setTimeout(() => {
-                this.classList.remove('loading');
-
-                // Show success message or redirect
-                const selectedLocation = getSelectedLocation();
-                if (selectedLocation.division) {
-                    alert(
-                        `Searching products in: ${selectedLocation.division}${selectedLocation.zilla ? ' > ' + selectedLocation.zilla : ''}${selectedLocation.upozilla ? ' > ' + selectedLocation.upozilla : ''}`
-                    );
-                } else {
-                    alert('Please select at least a division to search.');
-                }
-            }, 1500);
-        });
-
-        // Popular location tags
-        document.querySelectorAll('.location-tag').forEach(tag => {
-            tag.addEventListener('click', function() {
-                const location = this.textContent.toLowerCase();
-
-                // Auto-select division based on popular location
-                if (location === 'dhaka') {
-                    divisionSelect.value = 'dhaka';
-                    divisionSelect.dispatchEvent(new Event('change'));
-                } else if (location === 'chittagong') {
-                    divisionSelect.value = 'chittagong';
-                    divisionSelect.dispatchEvent(new Event('change'));
-                } else if (location === 'rajshahi') {
-                    divisionSelect.value = 'rajshahi';
-                    divisionSelect.dispatchEvent(new Event('change'));
-                }
-
-                // Add visual feedback
-                this.style.background = 'var(--success-gradient)';
-                this.style.color = 'white';
-                this.style.transform = 'translateY(-2px)';
-
-                setTimeout(() => {
-                    this.style.background = '';
-                    this.style.color = '';
-                    this.style.transform = '';
-                }, 2000);
-            });
-        });
-
-        // Helper functions
-        function resetSelect(selectElement, placeholder) {
-            selectElement.innerHTML = `<option value="">${placeholder}</option>`;
-            selectElement.disabled = true;
-            removeSuccessClass(selectElement);
-        }
-
-        function populateSelect(selectElement, options) {
-            options.forEach(option => {
-                const optionElement = document.createElement('option');
-                optionElement.value = option.toLowerCase();
-                optionElement.textContent = option;
-                selectElement.appendChild(optionElement);
-            });
-        }
-
-        function addSuccessClass(element) {
-            element.classList.add('success');
-        }
-
-        function removeSuccessClass(element) {
-            element.classList.remove('success');
-        }
-
-        function getSelectedLocation() {
-            return {
-                division: divisionSelect.options[divisionSelect.selectedIndex].text,
-                zilla: zillaSelect.value ? zillaSelect.options[zillaSelect.selectedIndex].text : '',
-                upozilla: upozillaSelect.value ? upozillaSelect.options[upozillaSelect.selectedIndex].text : '',
-                union: unionSelect.value ? unionSelect.options[unionSelect.selectedIndex].text : '',
-                bazar: bazarSelect.value ? bazarSelect.options[bazarSelect.selectedIndex].text : ''
-            };
-        }
-
-        // Initialize disabled states
-        zillaSelect.disabled = true;
-        upozillaSelect.disabled = true;
-        unionSelect.disabled = true;
-        bazarSelect.disabled = true;
     });
 </script>

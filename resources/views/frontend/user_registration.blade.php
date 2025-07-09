@@ -73,6 +73,8 @@
                                             </div>
                                         </div>
                                     </div>
+
+
                                     <div class="row">
                                         {{-- Upazila Dropdown --}}
                                         <div class="col-md-6">
@@ -89,63 +91,44 @@
                                                         </option>
                                                     @endforeach
                                                 </select>
+                                               
                                             </div>
                                         </div>
 
                                         {{-- Union / Zone Dropdown --}}
                                         <div class="col-md-6">
                                             <div class="form-group">
-                                                <label>{{ translate('Union/Zone') }} <span
-                                                        class="text-primary">*</span></label>
+                                                <label>{{ translate('Union/Zone') }} 
+                                                    <span
+                                                        class="">(Optional)
+                                                    </span>
+                                                    </label>
                                                 <select class="form-control select2" name="zone_id" id="zone-select"
                                                     data-live-search="true">
                                                     <option value="">{{ translate('Select Union') }}</option>
-                                                    @foreach (\App\Models\Zone::where('status', 1)->get() as $zone)
-                                                        <option value="{{ $zone->id }}"
-                                                            data-city="{{ $zone->upozilla_id }}">
-                                                            {{ $zone->name }}
-                                                        </option>
-                                                    @endforeach
+                                                   
                                                 </select>
                                             </div>
                                         </div>
 
-                                        {{-- Bazar Dropdown --}}
-                                        <div class="col-md-6">
+
+
+                                        <!-- Branch Select -->
+                                       <div class="col-md-6">
                                             <div class="form-group">
-                                                <label>{{ translate('Bazar') }} <span class="text-primary">*</span></label>
-                                                <select class="form-control select2" name="bazar_id" id="bazar-select"
+                                                <label>{{ translate('Branch') }} <span class="text-primary">*</span></label>
+                                                <select class="form-control select2" name="branch_id" id="bazar-select"
                                                     data-live-search="true" required>
-                                                    <option value="">{{ translate('Select Bazar') }}</option>
-                                                    @foreach (\App\Models\Bazar::where('status', 1)->get() as $bazar)
-                                                        <option value="{{ $bazar->id }}"
-                                                            data-zone="{{ $bazar->zone_id }}">
-                                                            {{ $bazar->bazar_name }}
-                                                        </option>
-                                                    @endforeach
+                                                    <option value="">{{ translate('Select Branch') }}</option>
+                                                    
                                                 </select>
                                             </div>
                                         </div>
 
-
-
-
-
-                                        <div class="col-md-6 d-none">
-                                            <div class="form-group">
-                                                <label>{{ translate('Branch Name') }} <span
-                                                        class="text-primary">*</span></label>
-                                                <select class="form-control mb-3 aiz-selectpicker" data-live-search="true"
-                                                    name="branch_id">
-                                                </select>
-                                                @if ($errors->has('branch_id'))
-                                                    <span class="invalid-feedback" role="alert">
-                                                        <strong>{{ $errors->first('branch_id') }}</strong>
-                                                    </span>
-                                                @endif
-                                            </div>
-                                        </div>
                                     </div>
+                                    
+
+
                                     <div class="form-group">
                                         <label>{{ translate('Address') }} <span class="text-primary">*</span></label>
                                         <textarea name="address" class="form-control mb-3" placeholder="{{ translate('Address') }}" id="address"
@@ -238,289 +221,7 @@
             </div>
         </div>
     </section>
-    <!-- <section class="gry-bg py-4">
-                                                            <div class="profile">
-                                                                <div class="container">
-                                                                    <div class="row">
-                                                                        <div class="col-xxl-8 col-xl-8 col-lg-8 col-md-8 mx-auto">
-                                                                            <div class="card">
-                                                                                <div class="text-center pt-4">
-                                                                                    <h1 class="h4 fw-600">
-                                                                                        {{ translate('Create an account.') }}
-                                                                                    </h1>
-                                                                                </div>
-                                                                                <div class="px-4 py-3 py-lg-4">
-                                                                                    <div class="">
-                                                                                        <form id="reg-form" class="form-default" role="form"
-                                                                                            action="{{ route('register') }}" method="POST">
-                                                                                            @csrf
-                                                                                            <div class="row">
-                                                                                                <div class="col-xxl-6 col-xl-5 col-lg-6 col-md-6 mx-auto">
-                                                                                                    <div class="form-group">
-                                                                                                        <label for="country">{{ translate('Full Name') }}<span
-                                                                                                                class="text-primary">*</span></label>
-                                                                                                        <input type="text"
-                                                                                                            class="form-control{{ $errors->has('name') ? ' is-invalid' : '' }}"
-                                                                                                            value="{{ old('name') }}"
-                                                                                                            placeholder="{{ translate('Full Name') }}" name="name">
-                                                                                                        @if ($errors->has('name'))
-    <span class="invalid-feedback" role="alert">
-                                                                                                                <strong>{{ $errors->first('name') }}</strong>
-                                                                                                            </span>
-    @endif
-                                                                                                    </div>
-
-                                                                                                    <div class="form-group">
-                                                                                                        <label for="country">{{ translate('Division') }}<span
-                                                                                                                class="text-primary">*</span></label>
-                                                                                                        <select class="select2 form-control aiz-selectpicker" name="country_id"
-                                                                                                            data-toggle="select2" data-placeholder="Choose ..."
-                                                                                                            data-live-search="true" onchange="get_states(this.value);" required>
-                                                                                                            <option selected value="{{ translate('Select Division') }}">
-                                                                                                                {{ translate('Select Division') }}</option>
-                                                                                                            @foreach (\App\Models\Country::where('status', 1)->get() as $country)
-    <option value="{{ $country->id }}">
-                                                                                                                    {{ $country->name }}
-                                                                                                                </option>
-    @endforeach
-                                                                                                        </select>
-                                                                                                    </div>
-
-
-                                                                                                    <div class="form-group">
-                                                                                                        <label>{{ translate('Upazila/Thana') }}<span
-                                                                                                                class="text-primary">*</span></label>
-                                                                                                        <select class="form-control mb-3 aiz-selectpicker"
-                                                                                                            data-live-search="true" name="city_id" required
-                                                                                                            onchange="get_branch(this.value);">
-                                                                                                        </select>
-                                                                                                    </div>
-                                                                                                </div>
-
-
-                                                                                                <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 mx-auto">
-                                                                                                    <div class="form-group">
-                                                                                                        <label for="country">{{ translate('Date Of Birth') }}</label>
-                                                                                                        <input type="date" name="date0fbirth"
-                                                                                                            class="form-control{{ $errors->has('date0fbirth') ? ' is-invalid' : '' }}"
-                                                                                                            value="{{ old('date0fbirth') }}"
-                                                                                                            placeholder="{{ translate('Date Of Barth') }}" name="date0fbirth">
-                                                                                                        @if ($errors->has('date0fbirth'))
-    <span class="invalid-feedback" role="alert">
-                                                                                                                <strong>{{ $errors->first('date0fbirth') }}</strong>
-                                                                                                            </span>
-    @endif
-                                                                                                    </div>
-
-                                                                                                    <div class="form-group">
-                                                                                                        <label for="country">{{ translate('District') }}<span
-                                                                                                                class="text-primary">*</span></label>
-                                                                                                        <select class="select2 form-control aiz-selectpicker" name="state_id"
-                                                                                                            data-toggle="select2" data-placeholder="Choose ..."
-                                                                                                            data-live-search="true" onchange="get_city(this.value);" required>
-                                                                                                        </select>
-                                                                                                    </div>
-
-
-                                                                                                    <div class="form-group">
-                                                                                                        <label>{{ translate('Branch Name') }} <span
-                                                                                                                class="text-primary">*</span></label>
-                                                                                                        <select class="form-control mb-3 aiz-selectpicker"
-                                                                                                            data-live-search="true" name="branch_id" required>
-                                                                                                        </select>
-                                                                                                    </div>
-
-                                                                                                </div>
-
-                                                                                                <div class="col-xxl-12 col-xl-12 col-lg-12 col-md-12 mx-auto">
-                                                                                                    <div class="form-group">
-                                                                                                        <label>{{ translate('Address') }} <span
-                                                                                                                class="text-primary">*</span></label>
-                                                                                                        <input type="text"
-                                                                                                            class="form-control{{ $errors->has('address') ? ' is-invalid' : '' }}"
-                                                                                                            value="{{ old('address') }}"
-                                                                                                            placeholder="{{ translate('Full address') }}" name="address">
-                                                                                                        @if ($errors->has('address'))
-    <span class="invalid-feedback" role="alert">
-                                                                                                                <strong>{{ $errors->first('address') }}</strong>
-                                                                                                            </span>
-    @endif
-                                                                                                    </div>
-                                                                                                </div>
-
-
-                                                                                            </div>
-
-
-
-                                                                                            <div class="row">
-                                                                                                <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 mx-auto">
-                                                                                                    <div class="form-group">
-                                                                                                        <label>{{ translate('Phone') }} <span class="text-primary">*</span></label></label>
-                                                                                                        <input type="text"
-                                                                                                            class="form-control{{ $errors->has('phone') ? ' is-invalid' : '' }}"
-                                                                                                            value="{{ old('phone') }}"
-                                                                                                            placeholder="{{ translate('Phone') }}" name="phone">
-                                                                                                        @if ($errors->has('phone'))
-    <span class="invalid-feedback" role="alert">
-                                                                                                                <strong>{{ $errors->first('phone') }}</strong>
-                                                                                                            </span>
-    @endif
-                                                                                                    </div>
-
-                                                                                                    <div class="form-group">
-                                                                                                        <label>{{ translate('Password') }}<span
-                                                                                                            class="text-primary">*</span></label>
-                                                                                                        <input type="password"
-                                                                                                            class="form-control{{ $errors->has('password') ? ' is-invalid' : '' }}"
-                                                                                                            placeholder="{{ translate('Password') }}" name="password">
-                                                                                                        @if ($errors->has('password'))
-    <span class="invalid-feedback" role="alert">
-                                                                                                                <strong>{{ $errors->first('password') }}</strong>
-                                                                                                            </span>
-    @endif
-                                                                                                    </div>
-
-                                                                                                </div>
-                                                                                                <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 mx-auto">
-
-                                                                                                     <div class="form-group">
-                                                                                                        <label>{{ translate('Email') }}</label>
-                                                                                                        <input type="email"
-                                                                                                            class="form-control{{ $errors->has('email') ? ' is-invalid' : '' }}"
-                                                                                                            value="{{ old('email') }}"
-                                                                                                            placeholder="{{ translate('Email') }}" name="email">
-                                                                                                        @if ($errors->has('email'))
-    <span class="invalid-feedback" role="alert">
-                                                                                                                <strong>{{ $errors->first('email') }}</strong>
-                                                                                                            </span>
-    @endif
-                                                                                                    </div>
-
-
-                                                                                                    @if (addon_is_activated('otp_system'))
-    {{-- <div class="form-group">
-                                                        <label>{{ translate('Phone') }}<span
-                                                            class="text-primary">*</span></label>
-                                                        <input type="tel"
-                                                            class="form-control{{ $errors->has('phone') ? ' is-invalid' : '' }}"
-                                                            value="{{ old('phone') }}" placeholder="Phone" name="phone"
-                                                            autocomplete="off">
-                                                    </div> --}}
-
-                                                                                                        {{-- <input type="hidden" name="country_code" value=""> --}}
-
-                                                                                                        {{-- <div class="form-group">
-                                                        <input type="email"
-                                                            class="form-control {{ $errors->has('email') ? ' is-invalid' : '' }}"
-                                                            value="{{ old('email') }}"
-                                                            placeholder="{{ translate('Email') }}" name="email"
-                                                            autocomplete="off">
-                                                        @if ($errors->has('email'))
-                                                            <span class="invalid-feedback" role="alert">
-                                                                <strong>{{ $errors->first('email') }}</strong>
-                                                            </span>
-                                                        @endif
-                                                    </div> --}}
-
-                                                                                                        {{-- <div class="form-group text-right">
-                                                        <button class="btn btn-link p-0 opacity-50 text-reset"
-                                                            type="button"
-                                                            onclick="toggleEmailPhone(this)">{{ translate('Use Email Instead') }}</button>
-                                                    </div>
-                                                @else --}}
-    @endif
-
-                                                                                                    <div class="form-group">
-                                                                                                        <label>{{ translate('Confirm Password') }} <span
-                                                                                                            class="text-primary">*</span></label>
-                                                                                                        <input type="password" class="form-control"
-                                                                                                            placeholder="{{ translate('Confirm Password') }}"
-                                                                                                            name="password_confirmation">
-                                                                                                    </div>
-                                                                                                </div>
-                                                                                            </div>
-
-
-
-
-
-
-                                                                                            @if (get_setting('google_recaptcha') == 1)
-    <div class="form-group">
-                                                                                                    <div class="g-recaptcha" data-sitekey="{{ env('CAPTCHA_KEY') }}"></div>
-                                                                                                </div>
-    @endif
-
-                                                                                            <div class="mb-3">
-                                                                                                <label class="aiz-checkbox">
-                                                                                                    <input type="checkbox" name="checkbox_example_1" required>
-                                                                                                    <span
-                                                                                                        class=opacity-60>{{ translate('By signing up you agree to our terms and conditions.') }}</span>
-                                                                                                    <span class="aiz-square-check"></span>
-                                                                                                </label>
-                                                                                            </div>
-
-                                                                                            <div class="mb-5">
-                                                                                                <button type="submit"
-                                                                                                    class="btn btn-primary btn-block fw-600">{{ translate('Create Account') }}</button>
-                                                                                            </div>
-                                                                                        </form>
-                                                                                        @if (get_setting('google_login') == 1 ||
-                                                                                                get_setting('facebook_login') == 1 ||
-                                                                                                get_setting('twitter_login') == 1 ||
-                                                                                                get_setting('apple_login') == 1)
-    <div class="separator mb-3">
-                                                                                                <span class="bg-white px-3 opacity-60">{{ translate('Or Join With') }}</span>
-                                                                                            </div>
-                                                                                            <ul class="list-inline social colored text-center mb-5">
-                                                                                                @if (get_setting('facebook_login') == 1)
-    <li class="list-inline-item">
-                                                                                                        <a href="{{ route('social.login', ['provider' => 'facebook']) }}"
-                                                                                                            class="facebook">
-                                                                                                            <i class="lab la-facebook-f"></i>
-                                                                                                        </a>
-                                                                                                    </li>
-    @endif
-                                                                                                @if (get_setting('google_login') == 1)
-    <li class="list-inline-item">
-                                                                                                        <a href="{{ route('social.login', ['provider' => 'google']) }}"
-                                                                                                            class="google">
-                                                                                                            <i class="lab la-google"></i>
-                                                                                                        </a>
-                                                                                                    </li>
-    @endif
-                                                                                                @if (get_setting('twitter_login') == 1)
-    <li class="list-inline-item">
-                                                                                                        <a href="{{ route('social.login', ['provider' => 'twitter']) }}"
-                                                                                                            class="twitter">
-                                                                                                            <i class="lab la-twitter"></i>
-                                                                                                        </a>
-                                                                                                    </li>
-    @endif
-                                                                                                @if (get_setting('apple_login') == 1)
-    <li class="list-inline-item">
-                                                                                                        <a href="{{ route('social.login', ['provider' => 'apple']) }}"
-                                                                                                            class="apple">
-                                                                                                            <i class="lab la-apple"></i>
-                                                                                                        </a>
-                                                                                                    </li>
-    @endif
-                                                                                            </ul>
-    @endif
-                                                                                    </div>
-                                                                                    <div class="text-center">
-                                                                                        <p class="text-muted mb-0">{{ translate('Already have an account?') }}</p>
-                                                                                        <a href="{{ route('user.login') }}">{{ translate('Log In') }}</a>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </section> -->
+   
 @endsection
 
 
@@ -643,7 +344,10 @@
 
        
     </script>
-    <script>
+    
+
+
+   <script>
         // Districk
         $(document).ready(function() {
             $('#division-select').on('change', function() {
@@ -665,7 +369,9 @@
             $('#division-select').trigger('change');
         });
     </script>
-    <script>
+
+
+     <script>
         $(document).ready(function() {
             // Upozela
             $('#district-select').on('change', function() {
@@ -689,48 +395,62 @@
         });
     </script>
 
-    <script>
-        $(document).ready(function() {
-            // Union    
-            $('#upazila-select').on('change', function() {
-                var selectedUpazila = $(this).val();
 
-                $('#zone-select option').each(function() {
-                    var cityId = $(this).data('city');
 
-                    if (!cityId || cityId == selectedUpazila) {
-                        $(this).show();
-                    } else {
-                        $(this).hide();
+
+<script>
+    $(document).ready(function () {
+
+        function fetchBranches(upazilaId, zoneId = null) {
+            $.ajax({
+                url: '{{ route("get.branch") }}',
+                type: 'GET',
+                data: {
+                    upazila_id: upazilaId,
+                    zone_id: zoneId
+                },
+                success: function (response) {
+                    // Populate Zone (only if upazila changed)
+                    if (!zoneId) {
+                        $('#zone-select').empty().append('<option value="">{{ __("Select Union") }}</option>');
+                        $.each(response.zone, function (index, zone) {
+                            $('#zone-select').append(
+                                '<option value="' + zone.id + '">' + zone.name + '</option>'
+                            );
+                        });
                     }
-                });
 
-                $('#zone-select').val('');
-            });
-
-            // Trigger manually once on load
-            $('#upazila-select').trigger('change');
-        });
-    </script>
-
-    <script>
-        // bazar
-        $('#zone-select').on('change', function() {
-            var selectedZone = $(this).val();
-
-
-            $('#bazar-select option').each(function() {
-                var zoneId = $(this).data('zone');
-                console.log('Checking Bazar:', $(this).text(), 'Zone:', zoneId);
-
-                if (!zoneId || zoneId == selectedZone) {
-                    $(this).show();
-                } else {
-                    $(this).hide();
+                    // Populate Branch
+                    $('#bazar-select').empty().append('<option value="">{{ __("Select Branch") }}</option>');
+                    $.each(response.branch, function (index, branch) {
+                        $('#bazar-select').append(
+                            '<option value="' + branch.id + '">' + branch.branch_name + '</option>'
+                        );
+                    });
+                },
+                error: function () {
+                    alert('Error loading zones or branches');
                 }
             });
+        }
 
-            $('#bazar-select').val('');
+        // When upazila selected
+        $('#upazila-select').on('change', function () {
+            let upazilaId = $(this).val();
+            fetchBranches(upazilaId); // zoneId = null
         });
-    </script>
+
+        // When zone selected
+        $('#zone-select').on('change', function () {
+            let upazilaId = $('#upazila-select').val();
+            let zoneId = $(this).val();
+            fetchBranches(upazilaId, zoneId); // call again, this time with zone
+        });
+
+    });
+</script>
+
+
+
+
 @endsection

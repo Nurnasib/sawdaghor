@@ -74,7 +74,6 @@
                     <h4 class="fs-13 text-uppercase fw-600 border-bottom border-gray-900 pb-2 mb-4">
                         {{ translate('Contact Info') }}
                     </h4>
-                    
                     <ul class="list-unstyled">
                         <li class="mb-2">
                            <span class="d-block opacity-30">{{ translate('Address') }}:</span>

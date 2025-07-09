@@ -68,6 +68,48 @@ class HomeController extends Controller
         }
         return view('frontend.user_login',compact('type'));
     }
+    // public function getBranch(Request $request)
+    // {
+    //     $upazilaId = $request->input('upazila_id');
+
+    //     $zone = Zone::where('upozilla_id', $upazilaId)->get();
+    //     $branch = Branch::where('city_id', $upazilaId)->get();
+
+    //     return response()->json([
+    //         'branch' => $branch,
+    //         'zone' => $zone,
+    //     ]);
+    // }
+
+
+    public function getBranch(Request $request)
+{
+    $upazilaId = $request->input('upazila_id');
+    $zoneId = $request->input('zone_id');
+
+    $zone = collect();
+    $branch = collect();
+
+    // If upazila is selected → get related zones
+    if ($upazilaId) {
+        $zone = Zone::where('upozilla_id', $upazilaId)->get();
+    }
+
+    // Branch logic
+    if ($zoneId) {
+        // Priority 1: zone selected
+        $branch = Branch::where('zone_id', $zoneId)->get();
+    } elseif ($upazilaId) {
+        // Priority 2: only upazila selected
+        $branch = Branch::where('city_id', $upazilaId)->get();
+    }
+
+    return response()->json([
+        'branch' => $branch,
+        'zone' => $zone,
+    ]);
+}
+
 
     public function registration(Request $request)
     {
@@ -93,6 +135,10 @@ class HomeController extends Controller
         }
         return view('frontend.user_registration');
     }
+
+
+
+
 
     public function cart_login(Request $request)
     {
@@ -790,6 +836,23 @@ class HomeController extends Controller
         echo json_encode($html);
     }
 
+    public function get_branch(Request $request)
+    {
+
+        $zones = Branch::where('zone_id', $request->zone_id)->get();
+
+        $html = '<option value="">' . translate("Select Branch") . '</option>';
+        foreach ($zones as $zone) {
+            $selected = ($request->zone_id == $zone->id) ? "selected" : "";
+            $html .= '<option ' . $selected . ' value="' . $zone->id . '">' . $zone->branch_name . '</option>';
+        }
+
+        echo json_encode($html);
+    }
+
+
+
+
     public function getBranches(Request $request) {
         $branches = Branch::whereHas('user', function($query) use ($request){
             $query->where('city_id', $request->city_id);
@@ -831,5 +894,10 @@ class HomeController extends Controller
             'name'=> $shop->name,
             'commission'=> $shop->commission,
         ]);
+    }
+
+    //redirect seller to category select page
+    public function sellerCatPageIndex(){
+        return view('frontend.seller_cat_selectpage.index');
     }
 }

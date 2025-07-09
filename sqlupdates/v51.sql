@@ -1,3 +1,5 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:fb0393eb086e1f996a25ab164e3026a9fb6152fe90b6e7b30e67f9621ae32952
-size 201
+ALTER TABLE `products` ADD `auction_product` INT(1) NOT NULL DEFAULT '0' AFTER `digital`;
+
+UPDATE `business_settings` SET `value` = '5.1' WHERE `business_settings`.`type` = 'current_version';
+
+COMMIT;

@@ -439,6 +439,10 @@
                                         </a>
                                     </li> -->
                                 @endcan
+
+
+
+                                
                                 @can('collected_histories_from_delivery_boy')
                                     <li class="aiz-side-nav-item">
                                         <a href="{{ route('delivery-boys-collection-histories') }}"
@@ -540,6 +544,18 @@
                                     </a>
                                 </li>
                             @endcan
+
+                               @can('view_all_seller')
+                                <li class="aiz-side-nav-item">
+                                    
+                                    <a href="{{ route('seller.cat.index') }}"
+                                        class="aiz-side-nav-link">
+                                        <span class="aiz-side-nav-text">{{ translate('Seller Category') }}</span>
+                                    </a>
+                                </li>
+                                @endcan
+                            
+
                             @can('seller_payment_history')
                                 <li class="aiz-side-nav-item">
                                     <a href="{{ route('sellers.payment_histories') }}" class="aiz-side-nav-link">
@@ -713,28 +729,7 @@
                 @endif
 
 
-                <!-- Branch -->
-                @can('manage_branches')
-                <li class="aiz-side-nav-item">
-                        <a href="#" class="aiz-side-nav-link">
-                            <i class="las la-wrench aiz-side-nav-icon"></i>
-                            <span class="aiz-side-nav-text">{{ translate('Branches') }}</span>
-                            <span class="aiz-side-nav-arrow"></span>
-                        </a>
-                        <ul class="aiz-side-nav-list level-2">
-                            <li class="aiz-side-nav-item">
-                                <a href="{{route('branches.index')}}" class="aiz-side-nav-link {{ areActiveRoutes(['branches.index', 'branches.create'])}}">
-                                    <span class="aiz-side-nav-text">{{translate('Branches List')}}</span>
-                                </a>
-                            </li>
-                            <li class="aiz-side-nav-item">
-                                <a href="{{route('branches.collection.histories')}}" class="aiz-side-nav-link">
-                                    <span class="aiz-side-nav-text">{{translate('Collected Histories')}}</span>
-                                </a>
-                            </li>
-                        </ul>
-                </li>
-                @endcan
+              
 
                 <!-- Reports -->
                 @canany(['in_house_product_sale_report', 'seller_products_sale_report', 'products_stock_report',
@@ -1420,14 +1415,18 @@
                                                 </a>
                                             </li>
                                         @endcan
-                                        @can('manage_bazars')
+
+                                        {{--@can('manage_bazars')
                                             <li class="aiz-side-nav-item">
                                                 <a href="{{ route('bazars.index') }}"
                                                     class="aiz-side-nav-link {{ areActiveRoutes(['bazars.index', 'bazars.create', 'bazars.edit']) }}">
                                                     <span class="aiz-side-nav-text">{{ translate('Bazars') }}</span>
                                                 </a>
                                             </li>
-                                        @endcan
+                                        @endcan --}}
+
+                                      
+
                                         {{-- @can('manage_carriers')
                                             <li class="aiz-side-nav-item">
                                                 <a href="{{ route('carriers.index') }}"
@@ -1442,6 +1441,29 @@
                             </ul>
                         </li>
                     @endcanany
+
+                        <!-- Branch -->
+                                        @can('manage_branches')
+                                        <li class="aiz-side-nav-item">
+                                                <a href="#" class="aiz-side-nav-link">
+                                                    <i class="las la-wrench aiz-side-nav-icon"></i>
+                                                    <span class="aiz-side-nav-text">{{ translate('Bazar') }}</span>
+                                                    <span class="aiz-side-nav-arrow"></span>
+                                                </a>
+                                                <ul class="aiz-side-nav-list level-2">
+                                                    <li class="aiz-side-nav-item">
+                                                        <a href="{{route('branches.index')}}" class="aiz-side-nav-link {{ areActiveRoutes(['branches.index', 'branches.create'])}}">
+                                                            <span class="aiz-side-nav-text">{{translate('Bazar List')}}</span>
+                                                        </a>
+                                                    </li>
+                                                    <li class="aiz-side-nav-item">
+                                                        <a href="{{route('branches.collection.histories')}}" class="aiz-side-nav-link">
+                                                            <span class="aiz-side-nav-text">{{translate('Collected Histories')}}</span>
+                                                        </a>
+                                                    </li>
+                                                </ul>
+                                        </li>
+                                        @endcan
 
 
 
