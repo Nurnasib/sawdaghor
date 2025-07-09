@@ -45,7 +45,7 @@ class CouponController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function store(CouponRequest $request)
-    {   
+    {
         $user_id = User::where('user_type', 'admin')->first()->id;
         Coupon::create($request->validated() + [
             'user_id' => $user_id,

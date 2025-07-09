@@ -641,7 +641,7 @@
             });
         }
 
-       
+
     </script>
     <script>
         // Districk
@@ -691,7 +691,7 @@
 
     <script>
         $(document).ready(function() {
-            // Union    
+            // Union
             $('#upazila-select').on('change', function() {
                 var selectedUpazila = $(this).val();
 
