@@ -98,7 +98,7 @@
                                                 <label>{{ translate('Union/Zone') }} <span
                                                         class="text-primary">*</span></label>
                                                 <select class="form-control select2" name="zone_id" id="zone-select"
-                                                    data-live-search="true" required>
+                                                    data-live-search="true">
                                                     <option value="">{{ translate('Select Union') }}</option>
                                                     @foreach (\App\Models\Zone::where('status', 1)->get() as $zone)
                                                         <option value="{{ $zone->id }}"
