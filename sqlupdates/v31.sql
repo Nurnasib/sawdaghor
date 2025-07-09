@@ -1,3 +1,7 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:22dd638e35788ae1e24fce1b2e9aa09ab29cc5fc21fd804d49dc0705d5cc0e80
-size 426
+INSERT INTO `business_settings` (`id`, `type`, `value`, `created_at`, `updated_at`) VALUES (NULL, 'payhere_sandbox', '0', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+INSERT INTO `business_settings` (`id`, `type`, `value`, `created_at`, `updated_at`) VALUES (NULL, 'payhere', '0', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+UPDATE `business_settings` SET `value` = '3.1' WHERE `business_settings`.`type` = 'current_version';
+
+COMMIT;

@@ -14,6 +14,7 @@ use App\Models\AffiliateLog;
 use App\Utility\SmsUtility;
 use Twilio\Rest\Client;
 use App\Http\Controllers\IncomeExpenditureController;
+use Illuminate\Support\Facades\Log;
 
 use Hash;
 
@@ -52,12 +53,15 @@ class OTPVerificationController extends Controller
             }
             
             flash('Your phone number has been verified successfully')->success();
-            return redirect()->route('home');
+            // return redirect()->route('home');
+             return redirect()->route('frontSellerCatPage');
         }
         else{
             flash('Invalid Code')->error();
             return back();
         }
+
+      
     }
 
     /**
@@ -70,7 +74,11 @@ class OTPVerificationController extends Controller
         $user = Auth::user();
         $user->verification_code = rand(100000,999999);
         $user->save();
+
+        //  dd(method_exists(SmsUtility::class, 'phone_number_verification'));
+        
         SmsUtility::phone_number_verification($user);
+     
 
         return back();
     }

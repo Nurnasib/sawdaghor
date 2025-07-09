@@ -1,3 +1,5 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:5bc8b39c5e60f210975f1a3a02e8b4f71b7b3c1341a00226158ab3efec54d6c7
-size 196
+ALTER TABLE `languages` ADD `status` TINYINT(1) NOT NULL DEFAULT '1' AFTER `rtl`; 
+
+UPDATE `business_settings` SET `value` = '5.5.7' WHERE `business_settings`.`type` = 'current_version';
+
+COMMIT;

@@ -46,6 +46,12 @@ class City extends Model
         return $this->belongsTo(State::class);
     }
 
+    // City has many branches
+    public function branches()
+    {
+        return $this->hasMany(Branch::class, 'city_id', 'id');
+    }
+
     public $timestamps = true;
 
     public $incrementing = false;

@@ -1,3 +1,8 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:3e141c4e2fb7bf04d09caad20aa141770eb6864c49c4429bbb2ebac94cd59cb1
-size 532
+ALTER TABLE `orders` ADD `seller_id` INT(11) NULL DEFAULT NULL AFTER `guest_id`;
+ALTER TABLE `orders` ADD `delivery_status` VARCHAR(20) NULL DEFAULT 'pending' AFTER `shipping_address`;
+ALTER TABLE `categories` ADD `order_level` INT(11) NOT NULL DEFAULT '0' AFTER `name`;
+ALTER TABLE `products` ADD `is_quantity_multiplied` TINYINT(1) NOT NULL DEFAULT '0' COMMENT '1 = Mutiplied with shipping cost' AFTER `shipping_cost`;
+
+UPDATE `business_settings` SET `value` = '4.2' WHERE `business_settings`.`type` = 'current_version';
+
+COMMIT;

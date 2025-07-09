@@ -27,6 +27,8 @@ Route::controller(OTPVerificationController::class)->group(function () {
     Route::post('/password/reset/submit', 'reset_password_with_code')->name('password.update.phone');
 });
 
+
+
 //Admin
 Route::group(['prefix' =>'admin', 'middleware' => ['auth', 'admin']], function(){
     Route::controller(OTPController::class)->group(function () {

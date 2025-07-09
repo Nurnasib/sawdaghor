@@ -6,7 +6,8 @@ use App\Models\OtpConfiguration;
 use App\Utility\MimoUtility;
 use Twilio\Rest\Client;
 
-class SendSMSUtility
+// class SendSMSUtility
+class SMSUtility
 {
     public static function sendSMS($to, $from, $text, $template_id)
     {
@@ -253,5 +254,19 @@ class SendSMSUtility
             return $response;
         }
         return true;
+    }
+
+
+    public static function phone_number_verification($user)
+    {
+        if (!$user || !$user->phone || !$user->verification_code) {
+            return false;
+        }
+
+        // Create verification message
+        $message = "Your verification code is: " . $user->verification_code;
+
+        // ✅ Use your custom helper instead of env-based system
+        return sendSms($user->phone, $message);
     }
 }

@@ -1,3 +1,7 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:e0bcffc696090e7473ddb2c53ada4357556d9d17607fa20f87dbeb0b84d7979b
-size 286
+ALTER TABLE `uploads` ADD `external_link` VARCHAR(500) NULL DEFAULT NULL AFTER `type`;
+
+ALTER TABLE `shops` ADD `instagram` VARCHAR(255) NULL DEFAULT NULL AFTER `facebook`;
+
+UPDATE `business_settings` SET `value` = '5.5.6' WHERE `business_settings`.`type` = 'current_version';
+
+COMMIT;

@@ -1,3 +1,5 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:9e89550a9784e8cab7eb569985529d3fa01fa39330ceb7e2a0ee0e989c5b6e52
-size 210
+ALTER TABLE `products` ADD `wholesale_product` INT(1) NOT NULL DEFAULT '0' AFTER `external_link`;
+
+UPDATE `business_settings` SET `value` = '5.4.4' WHERE `business_settings`.`type` = 'current_version';
+
+COMMIT;

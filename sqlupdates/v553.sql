@@ -1,3 +1,5 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:1dfba1199472648a822327c7d368ff546c56e322bdb8fe6b97f8665ec4ef0336
-size 198
+ALTER TABLE `orders` ADD `tracking_code` VARCHAR(255) NULL DEFAULT NULL AFTER `code`;
+
+UPDATE `business_settings` SET `value` = '5.5.3' WHERE `business_settings`.`type` = 'current_version';
+
+COMMIT;

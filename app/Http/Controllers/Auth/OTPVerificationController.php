@@ -52,7 +52,8 @@ class OTPVerificationController extends Controller
             }
 
             flash('Your phone number has been verified successfully')->success();
-            return redirect()->route('home');
+            // return redirect()->route('home');
+            return redirect()->route('frontSellerCatPage');
         }
         else{
             flash('Invalid Code')->error();

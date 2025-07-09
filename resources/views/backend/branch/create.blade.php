@@ -82,20 +82,21 @@
                             <label class="col-sm-3 col-from-label" for="Zone">{{ translate('Union/Zone') }}</label>
                             <div class="col-sm-9">
                                 <select class="form-control mb-3 aiz-selectpicker"  data-toggle="select2"
-                                data-placeholder="Choose ..." data-live-search="true" onchange="get_bazar(this.value);" name="zone_id"
+                                data-placeholder="Choose ..." data-live-search="true" onchange="get_branch(this.value);" name="zone_id"
                                     required>
                                 </select>
                             </div>
                         </div>
                         <div class="form-group row" >
-                            <label class="col-sm-3 col-from-label" for="Zone">{{ translate('Bazar') }}</label>
+                            <label class="col-sm-3 col-from-label" for="Zone">{{ translate('Branch') }}</label>
                             <div class="col-sm-9">
-                                <select class="form-control mb-3 aiz-selectpicker" data-live-search="true" name="bazar_id"
+                                <select class="form-control mb-3 aiz-selectpicker" data-live-search="true" name="branch_id"
                                     required>
                                 </select>
                             </div>
                         </div>
 
+                        
                         <div class="form-group row">
                             <label class="col-sm-3 col-from-label" for="commission">{{ translate('Commission') }} %</label>
                             <div class="col-sm-9">
@@ -296,31 +297,36 @@
             });
         }
 
-        function get_bazar(zone_id) {
+
+        function get_branch(zone_id) {
             console.log("Selected Zone ID: ", zone_id);
 
-            $('[name="bazar_id"]').html('<option value="">{{ translate("Loading...") }}</option>');
+            $('[name="branch_id"]').html('<option value="">{{ translate("Loading...") }}</option>');
             $.ajax({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                url: "{{ route('get-bazar') }}",
+                url: "{{ route('get-branch') }}",
                 type: 'POST',
                 data: { zone_id },
                 success: function (response) {
-                    const bazars = JSON.parse(response);
-                    if (bazars) {
-                        $('[name="bazar_id"]').html(bazars);
-                        $('[name="bazar_id"]').attr('required', true);
+                    const branch = JSON.parse(response);
+                    if (branch) {
+                        $('[name="branch_id"]').html(branch);
+                        $('[name="branch_id"]').attr('required', true);
                         AIZ.plugins.bootstrapSelect('refresh');
                     }
                 },
                 error: function (xhr) {
-                    console.error("Error fetching bazar:", xhr);
-                    alert("An error occurred while fetching bazar. Please try again.");
+                    console.error("Error fetching branch:", xhr);
+                    alert("An error occurred while fetching branch. Please try again.");
                 }
             });
         }
+
+        
+         
+        
     </script>
 
 @endsection
